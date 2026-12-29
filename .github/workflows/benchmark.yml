@@ -49,7 +49,6 @@ jobs:
       VLAN_ID: "2021"
       NODE_COUNT: "1"
       # paths on the runner
-      SEEDER_KUBECONFIG: ${{ vars.SEEDER_KUBECONFIG }}
       TARGET_KUBECONFIG: ${{ vars.TARGET_KUBECONFIG }}
       RESULTS_REPO: ${{ vars.RESULTS_REPO }}
       RUN_ID: ${{ github.run_id }}
@@ -60,6 +59,15 @@ jobs:
       CONFIG: ${{ inputs.config }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Seeder kubeconfig
+        env:
+          SEEDER_KUBECONFIG_B64: ${{ secrets.SEEDER_KUBECONFIG_B64 }}
+        run: |
+          [[ -n "$SEEDER_KUBECONFIG_B64" ]] || { echo "secret SEEDER_KUBECONFIG_B64 is not set" >&2; exit 1; }
+          umask 077
+          base64 -d <<<"$SEEDER_KUBECONFIG_B64" >"$RUNNER_TEMP/seeder.kubeconfig"
+          echo "SEEDER_KUBECONFIG=$RUNNER_TEMP/seeder.kubeconfig" >>"$GITHUB_ENV"
 
       - name: Preflight
         run: hack/benchmark/preflight.sh >>"$GITHUB_ENV"
