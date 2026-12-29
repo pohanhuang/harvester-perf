@@ -100,8 +100,8 @@ Setup:
 - Self-hosted runner with labels `self-hosted, hvperf` (or set repo variable `RUNNER_LABELS` to a
   JSON array of its labels, e.g. `["self-hosted","Linux","X64"]`), Docker with BuildKit, `kubectl`, `jq`,
   `envsubst`, and network access to seeder, the ISO server and the installed cluster.
-- Secret `SEEDER_KUBECONFIG_B64`: the seeder management kubeconfig, base64-encoded
-  (`base64 -w0 <file>`); written to `$RUNNER_TEMP` with mode 0600 at run time.
+- Secret `SEEDER_KUBECONFIG`: the seeder management kubeconfig as is
+  (`gh secret set SEEDER_KUBECONFIG < <file>`); written to `$RUNNER_TEMP` with mode 0600 at run time.
 - Repo variables: `TARGET_KUBECONFIG` (path on the runner),
   `RESULTS_REPO` (`<owner>/ci-performance-benchmarks`), `APP_CLIENT_ID`.
 - Secret `APP_PRIVATE_KEY`: a GitHub App installed on `RESULTS_REPO` with contents write.

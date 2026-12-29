@@ -62,11 +62,11 @@ jobs:
 
       - name: Seeder kubeconfig
         env:
-          SEEDER_KUBECONFIG_B64: ${{ secrets.SEEDER_KUBECONFIG_B64 }}
+          SEEDER_KUBECONFIG_DATA: ${{ secrets.SEEDER_KUBECONFIG }}
         run: |
-          [[ -n "$SEEDER_KUBECONFIG_B64" ]] || { echo "secret SEEDER_KUBECONFIG_B64 is not set" >&2; exit 1; }
+          [[ -n "$SEEDER_KUBECONFIG_DATA" ]] || { echo "secret SEEDER_KUBECONFIG is not set" >&2; exit 1; }
           umask 077
-          base64 -d <<<"$SEEDER_KUBECONFIG_B64" >"$RUNNER_TEMP/seeder.kubeconfig"
+          printf '%s\n' "$SEEDER_KUBECONFIG_DATA" >"$RUNNER_TEMP/seeder.kubeconfig"
           echo "SEEDER_KUBECONFIG=$RUNNER_TEMP/seeder.kubeconfig" >>"$GITHUB_ENV"
 
       - name: Preflight
