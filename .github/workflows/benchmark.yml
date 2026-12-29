@@ -38,7 +38,9 @@ concurrency:
 
 jobs:
   benchmark:
-    runs-on: [self-hosted, hvperf] # TODO: runner label of the seeder-connected runner
+    # runner labels as a JSON array; override with repo variable RUNNER_LABELS,
+    # e.g. '["self-hosted","Linux","X64"]' for a runner registered without the hvperf label
+    runs-on: ${{ fromJSON(vars.RUNNER_LABELS || '["self-hosted","hvperf"]') }}
     timeout-minutes: 720
     env:
       SEEDER_NAMESPACE: tink-system

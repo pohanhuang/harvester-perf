@@ -97,7 +97,8 @@ missing when hvperf printed no valid JSON.
 
 Setup:
 
-- Self-hosted runner with labels `self-hosted, hvperf`, Docker with BuildKit, `kubectl`, `jq`,
+- Self-hosted runner with labels `self-hosted, hvperf` (or set repo variable `RUNNER_LABELS` to a
+  JSON array of its labels, e.g. `["self-hosted","Linux","X64"]`), Docker with BuildKit, `kubectl`, `jq`,
   `envsubst`, and network access to seeder, the ISO server and the installed cluster.
 - Repo variables: `SEEDER_KUBECONFIG` and `TARGET_KUBECONFIG` (paths on the runner),
   `RESULTS_REPO` (`<owner>/ci-performance-benchmarks`), `APP_CLIENT_ID`.
