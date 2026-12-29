@@ -6,6 +6,7 @@ Everything you need to know about developing and contributing to this project.
 
 - [Repository layout](#repository-layout)
 - [Building](#building)
+- [Benchmark CI](#benchmark-ci)
 - [Adding a suite](#adding-a-suite)
   - [Kubernetes helpers](#kubernetes-helpers)
 - [Design Abstraction](#design-abstraction)
@@ -31,6 +32,7 @@ Everything you need to know about developing and contributing to this project.
 │   ├── resourcefootprint/ # system-footprint suite
 │   ├── storage/           # storage-kbench suite
 │   └── options/           # GlobalOptions and the viper decode helpers for suite options structs
+├── hack/benchmark/        # scripts behind .github/workflows/benchmark.yml (see Benchmark CI)
 ├── skills/hvperf/         # agent skill shipped with the binary; references/METRICS.md explains the metrics
 ├── Dockerfile             # multi-stage: etcd tools + hvperf -> BCI base runtime
 └── Makefile               # containerised build, test and tools targets
@@ -67,6 +69,45 @@ IMAGE_PLATFORMS=linux/arm64 make go/build
 ```
 
 To build natively instead, Go 1.26+ works directly: `go build -o hvperf .`
+
+## Benchmark CI
+
+`.github/workflows/benchmark.yml` (manual `workflow_dispatch`) installs Harvester on bare metal
+through [seeder](https://github.com/harvester/seeder), runs hvperf, and pushes the raw results to
+a separate results repo. Steps, each a script in `hack/benchmark/`:
+
+1. `preflight.sh`: `<imageURL>/<version>/harvester-<version>-amd64.iso` exists (otherwise lists the
+   version directories) and the inventory is not used by another seeder `Cluster`.
+2. Apply `cluster.yaml` as `Cluster` `hvperf-<run_id>` (1 node, inventory `hp-43`, namespace
+   `tink-system`, values in the workflow `env`).
+3. `wait.sh`: `Cluster` reaches `clusterRunning`, then `deploy/harvester` rolls out.
+4. `run-suites.sh`: one `hvperf run <suite> -o json` per suite; a failed suite is recorded, not
+   fatal.
+5. `publish.sh`: writes `runs/<version>/<suite>/<YYYYMMDDTHHMMSSZ>-<run_id>/{result.json,meta.json}`
+   in the results repo (append-only), then the workflow commits and pushes.
+6. Delete the `Cluster`, unless `keep-cluster` is set.
+
+Inputs: `version`, `imageURL`, `suites` (default: all), `config` (hvperf `--config`),
+`keep-cluster`. One run at a time (`concurrency: hvperf-baremetal`).
+
+`meta.json` records `harvesterVersion`, `imageURL`, `hvperfCommit`, `suite`, `cluster`,
+`inventories`, `nodeCount`, `runURL`, `startedAt`, `finishedAt` and `exitCode`. `exitCode` is
+hvperf's; it is 0 even when cases fail, so read `result.json` for the outcome. `result.json` is
+missing when hvperf printed no valid JSON.
+
+Setup:
+
+- Self-hosted runner with labels `self-hosted, hvperf`, Docker with BuildKit, `kubectl`, `jq`,
+  `envsubst`, and network access to seeder, the ISO server and the installed cluster.
+- Repo variables: `SEEDER_KUBECONFIG` and `TARGET_KUBECONFIG` (paths on the runner),
+  `RESULTS_REPO` (`<owner>/ci-performance-benchmarks`), `APP_CLIENT_ID`.
+- Secret `APP_PRIVATE_KEY`: a GitHub App installed on `RESULTS_REPO` with contents write.
+
+Limits: with one node, `network-benchmark` client and server share the node and etcd has a
+single member, so those numbers are not cross-node.
+
+Tests: `bash hack/benchmark/test.sh` (offline, stubs `curl`, `kubectl` and `hvperf`) and
+`shellcheck hack/benchmark/*.sh`, both run by `build.yml`.
 
 ## Adding a suite
 

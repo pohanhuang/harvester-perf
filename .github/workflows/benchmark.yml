@@ -1,0 +1,129 @@
+name: benchmark
+
+# Install Harvester on bare metal through seeder, run hvperf suites, push the raw
+# results to the results repo (vars.RESULTS_REPO), then delete the cluster.
+# Scripts: hack/benchmark/. Setup: DEVELOPMENT.md "Benchmark CI".
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Harvester version, a directory under imageURL (e.g. v1.9.1)
+        required: true
+        type: string
+      imageURL:
+        description: Base URL holding <version>/harvester-<version>-amd64.iso
+        default: http://10.115.1.6/iso
+        type: string
+      suites:
+        description: Comma-separated hvperf suites, one hvperf run each
+        default: node-capacity,system-footprint,vm-density,storage-kbench,network-benchmark,etcd-benchmark
+        type: string
+      config:
+        description: hvperf --config file, path in this repo (empty = suite defaults)
+        default: ""
+        type: string
+      keep-cluster:
+        description: Keep the cluster after the run (for debugging)
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+# one run at a time on the bare-metal pool
+concurrency:
+  group: hvperf-baremetal
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: [self-hosted, hvperf] # TODO: runner label of the seeder-connected runner
+    timeout-minutes: 720
+    env:
+      SEEDER_NAMESPACE: tink-system
+      INVENTORY: hp-43
+      ADDRESS_POOL: vlan2021-static-pool
+      VLAN_ID: "2021"
+      NODE_COUNT: "1"
+      # paths on the runner
+      SEEDER_KUBECONFIG: ${{ vars.SEEDER_KUBECONFIG }}
+      TARGET_KUBECONFIG: ${{ vars.TARGET_KUBECONFIG }}
+      RESULTS_REPO: ${{ vars.RESULTS_REPO }}
+      RUN_ID: ${{ github.run_id }}
+      CLUSTER_NAME: hvperf-${{ github.run_id }}
+      VERSION: ${{ inputs.version }}
+      IMAGE_URL: ${{ inputs.imageURL }}
+      SUITES: ${{ inputs.suites }}
+      CONFIG: ${{ inputs.config }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Preflight
+        run: hack/benchmark/preflight.sh >>"$GITHUB_ENV"
+
+      - name: Build hvperf and tools
+        run: |
+          make go/build dist/tools
+          ./dist/hvperf tool install -t dist/hvperf-tools-*.tar.gz
+
+      - name: Create cluster
+        id: create
+        run: envsubst <hack/benchmark/cluster.yaml | kubectl --kubeconfig "$SEEDER_KUBECONFIG" apply -f -
+
+      - name: Wait for Harvester
+        run: hack/benchmark/wait.sh "$CLUSTER_NAME"
+
+      - name: Run suites
+        id: run
+        run: |
+          rm -rf "$RUNNER_TEMP/hvperf-out"
+          HVPERF=./dist/hvperf hack/benchmark/run-suites.sh "$RUNNER_TEMP/hvperf-out" "$SUITES"
+
+      - name: Resolve results repo
+        id: repo
+        if: steps.run.outcome == 'success'
+        run: |
+          echo "owner=${RESULTS_REPO%%/*}" >>"$GITHUB_OUTPUT"
+          echo "name=${RESULTS_REPO#*/}" >>"$GITHUB_OUTPUT"
+
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: token
+        if: steps.run.outcome == 'success'
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: ${{ steps.repo.outputs.owner }}
+          repositories: ${{ steps.repo.outputs.name }}
+          permission-contents: write
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.run.outcome == 'success'
+        with:
+          repository: ${{ vars.RESULTS_REPO }}
+          token: ${{ steps.token.outputs.token }}
+          path: results
+
+      - name: Publish results
+        if: steps.run.outcome == 'success'
+        run: |
+          HVPERF_COMMIT="$(git rev-parse HEAD)" \
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            hack/benchmark/publish.sh "$RUNNER_TEMP/hvperf-out" results
+          cd results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs
+          git commit -m "results: $VERSION run $RUN_ID"
+          for _ in 1 2 3; do
+            git push && exit 0
+            git pull --rebase
+          done
+          exit 1
+
+      - name: Delete cluster
+        if: always() && !inputs.keep-cluster && steps.create.outcome != 'skipped'
+        run: >-
+          kubectl --kubeconfig "$SEEDER_KUBECONFIG" -n "$SEEDER_NAMESPACE"
+          delete clusters.metal.harvesterhci.io "$CLUSTER_NAME"
+          --ignore-not-found --wait --timeout=15m

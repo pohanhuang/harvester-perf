@@ -1,0 +1,28 @@
+# Seeder Cluster for one benchmark run. Rendered by envsubst; set every placeholder.
+apiVersion: metal.harvesterhci.io/v1alpha1
+kind: Cluster
+metadata:
+  name: hvperf-${RUN_ID}
+  namespace: ${SEEDER_NAMESPACE}
+  labels:
+    hvperf.harvesterhci.io/run-id: "${RUN_ID}"
+spec:
+  version: ${VERSION}
+  imageURL: ${IMAGE_URL}
+  clusterConfig:
+    nameservers:
+      - 1.1.1.1
+      - 8.8.8.8
+    vlanID: ${VLAN_ID}
+    wipeDisks: true
+  nodes:
+    - inventoryReference:
+        name: ${INVENTORY}
+        namespace: ${SEEDER_NAMESPACE}
+      addressPoolReference:
+        name: ${ADDRESS_POOL}
+        namespace: ${SEEDER_NAMESPACE}
+  vipConfig:
+    addressPoolReference:
+      name: ${ADDRESS_POOL}
+      namespace: ${SEEDER_NAMESPACE}

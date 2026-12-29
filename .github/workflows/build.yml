@@ -23,3 +23,10 @@ jobs:
           - run: make go/lint
           - run: make go/test
           - run: make go/build
+
+  benchmark-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: shellcheck hack/benchmark/*.sh
+      - run: bash hack/benchmark/test.sh
