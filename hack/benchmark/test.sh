@@ -109,12 +109,15 @@ exit 0'
 }
 
 # pop <file>: print the first line and drop it, keeping the last line forever.
-# kubectl stub: rollout -> exit code from $T/rollout.seq; jsonpath -> line from
+# kubectl stub: patch -> logged to $T/kubectl.log; get --raw -> exit code from
+# $T/ready.seq; rollout -> exit code from $T/rollout.seq; jsonpath -> line from
 # $T/status.seq; -o json -> $T/clusters.json.
 kubectl_stub() {
 	stub kubectl '
 pop() { head -n1 "$1"; [[ $(wc -l <"$1") -gt 1 ]] && sed -i 1d "$1"; true; }
 case "$*" in
+*patch*) echo "$*" >>"$T/kubectl.log" ;;
+*--raw*) exit "$(pop "$T/ready.seq")" ;;
 *rollout*) exit "$(pop "$T/rollout.seq")" ;;
 *jsonpath*) pop "$T/status.seq" ;;
 *"-o json"*) cat "$T/clusters.json" ;;
@@ -211,6 +214,33 @@ test_wait_harvester_timeout() {
 	err="$(HARVESTER_TIMEOUT=1 POLL_SECONDS=0.2 timeout 5 "$DIR/wait.sh" hvperf-42 2>&1 >/dev/null)" || rc=$?
 	[[ $rc -ne 0 && $rc -ne 124 ]] || fail "exit $rc" || return
 	[[ "$err" == *deploy/harvester* ]] || fail "stderr: $err"
+}
+
+# --- monitoring.sh ---------------------------------------------------------
+
+monitoring_env() {
+	kubectl_stub
+	export TARGET_KUBECONFIG="$T/target" POLL_SECONDS=0 MONITORING_WARMUP=0
+}
+
+test_monitoring_enables_and_waits() {
+	monitoring_env
+	printf 'AddonEnabling\nAddonDeploySuccessful\n' >"$T/status.seq"
+	printf '1\n0\n' >"$T/ready.seq"
+	"$DIR/monitoring.sh" >/dev/null 2>&1 || fail "exit $?" || return
+	grep -qF 'rancher-monitoring' "$T/kubectl.log" && grep -qF '"enabled":true' "$T/kubectl.log" ||
+		fail "patch: $(cat "$T/kubectl.log" 2>/dev/null)" || return
+	[[ ! -s "$T/ready.seq" || $(cat "$T/ready.seq") == 0 ]] || fail "Prometheus readiness not polled"
+}
+
+test_monitoring_timeout() {
+	monitoring_env
+	echo AddonEnabling >"$T/status.seq"
+	echo 0 >"$T/ready.seq"
+	local err rc=0
+	err="$(MONITORING_TIMEOUT=1 POLL_SECONDS=0.2 timeout 5 "$DIR/monitoring.sh" 2>&1 >/dev/null)" || rc=$?
+	[[ $rc -ne 0 && $rc -ne 124 ]] || fail "exit $rc" || return
+	[[ "$err" == *AddonEnabling* ]] || fail "stderr: $err"
 }
 
 # --- kubeconfig.sh ---------------------------------------------------------

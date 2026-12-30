@@ -83,11 +83,15 @@ a separate results repo. Steps, each a script in `hack/benchmark/`:
 3. `wait.sh`: `Cluster` reaches `clusterRunning`; `kubeconfig.sh` builds the cluster's admin kubeconfig
    from the `Cluster` token (seeder's `server-bootstrap` call, client cert valid `CERT_DAYS`, default 7);
    then `deploy/harvester` rolls out.
-4. `run-suites.sh`: one `hvperf run <suite> -o json` per suite; a failed suite is recorded, not
+4. `monitoring.sh`: enables the `rancher-monitoring` add-on (always; `system-footprint` and
+   `vm-density` fail without it), waits for `AddonDeploySuccessful` and Prometheus `/-/ready`, then
+   `MONITORING_WARMUP` (default 300 s) so the 5m query windows have data. The footprint therefore
+   includes `cattle-monitoring-system`.
+5. `run-suites.sh`: one `hvperf run <suite> -o json` per suite; a failed suite is recorded, not
    fatal.
-5. `publish.sh`: writes `runs/<version>/<suite>/<YYYYMMDDTHHMMSSZ>-<run_id>/{result.json,meta.json}`
+6. `publish.sh`: writes `runs/<version>/<suite>/<YYYYMMDDTHHMMSSZ>-<run_id>/{result.json,meta.json}`
    in the results repo (append-only), then the workflow commits and pushes.
-6. Delete the `Cluster`, unless `keep-cluster` is set.
+7. Delete the `Cluster`, unless `keep-cluster` is set.
 
 Inputs: `version`, `imageURL`, `suites` (default: all), `config` (hvperf `--config`),
 `keep-cluster`. One run at a time (`concurrency: hvperf-baremetal`).
