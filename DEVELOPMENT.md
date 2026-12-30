@@ -80,7 +80,9 @@ a separate results repo. Steps, each a script in `hack/benchmark/`:
    version directories) and the inventory is not used by another seeder `Cluster`.
 2. Apply `cluster.yaml` as `Cluster` `hvperf-<run_id>` (1 node, inventory `hp-43`, namespace
    `tink-system`, values in the workflow `env`).
-3. `wait.sh`: `Cluster` reaches `clusterRunning`, then `deploy/harvester` rolls out.
+3. `wait.sh`: `Cluster` reaches `clusterRunning`; `kubeconfig.sh` builds the cluster's admin kubeconfig
+   from the `Cluster` token (seeder's `server-bootstrap` call, client cert valid `CERT_DAYS`, default 7);
+   then `deploy/harvester` rolls out.
 4. `run-suites.sh`: one `hvperf run <suite> -o json` per suite; a failed suite is recorded, not
    fatal.
 5. `publish.sh`: writes `runs/<version>/<suite>/<YYYYMMDDTHHMMSSZ>-<run_id>/{result.json,meta.json}`
@@ -99,11 +101,11 @@ Setup:
 
 - Self-hosted runner with labels `self-hosted, hvperf` (or set repo variable `RUNNER_LABELS` to a
   JSON array of its labels, e.g. `["self-hosted","Linux","X64"]`), Docker with BuildKit, `kubectl`, `jq`,
-  `envsubst`, and network access to seeder, the ISO server and the installed cluster.
+  `envsubst`, `openssl`, and network access to seeder, the ISO server and the installed cluster
+  (VIP ports 9345 and 6443).
 - Secret `SEEDER_KUBECONFIG`: the seeder management kubeconfig as is
   (`gh secret set SEEDER_KUBECONFIG < <file>`); written to `$RUNNER_TEMP` with mode 0600 at run time.
-- Repo variables: `TARGET_KUBECONFIG` (path on the runner),
-  `RESULTS_REPO` (`<owner>/ci-performance-benchmarks`), `APP_CLIENT_ID`.
+- Repo variables: `RESULTS_REPO` (`<owner>/ci-performance-benchmarks`), `APP_CLIENT_ID`.
 - Secret `APP_PRIVATE_KEY`: a GitHub App installed on `RESULTS_REPO` with contents write.
 
 Limits: with one node, `network-benchmark` client and server share the node and etcd has a

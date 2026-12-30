@@ -173,6 +173,7 @@ test_preflight_inventory_in_use() {
 
 wait_env() {
 	kubectl_stub
+	bootstrap_fixture
 	export SEEDER_NAMESPACE=tink-system SEEDER_KUBECONFIG="$T/seeder" TARGET_KUBECONFIG="$T/target"
 }
 
@@ -180,7 +181,18 @@ test_wait_success() {
 	wait_env
 	printf 'tinkConfigReady\nclusterRunning\n' >"$T/status.seq"
 	printf '1\n0\n' >"$T/rollout.seq"
-	POLL_SECONDS=0 "$DIR/wait.sh" hvperf-42 >/dev/null 2>&1 || fail "exit $?"
+	POLL_SECONDS=0 "$DIR/wait.sh" hvperf-42 >/dev/null 2>&1 || fail "exit $?" || return
+	[[ -s "$T/target" ]] || fail "no target kubeconfig"
+}
+
+test_wait_retries_kubeconfig() {
+	wait_env
+	echo clusterRunning >"$T/status.seq"
+	echo 0 >"$T/rollout.seq"
+	touch "$T/curl.fail"
+	(sleep 0.5 && rm "$T/curl.fail") &
+	HARVESTER_TIMEOUT=5 POLL_SECONDS=0.2 timeout 10 "$DIR/wait.sh" hvperf-42 >/dev/null 2>&1 || fail "exit $?" || return
+	[[ $(grep -c server-bootstrap "$T/curl.log") -gt 1 ]] || fail "no retry: $(cat "$T/curl.log")"
 }
 
 test_wait_install_timeout() {
@@ -191,14 +203,14 @@ test_wait_install_timeout() {
 	[[ $rc -ne 0 && $rc -ne 124 ]] || fail "exit $rc"
 }
 
-test_wait_stale_kubeconfig() {
+test_wait_harvester_timeout() {
 	wait_env
 	echo clusterRunning >"$T/status.seq"
 	echo 1 >"$T/rollout.seq"
 	local err rc=0
 	err="$(HARVESTER_TIMEOUT=1 POLL_SECONDS=0.2 timeout 5 "$DIR/wait.sh" hvperf-42 2>&1 >/dev/null)" || rc=$?
 	[[ $rc -ne 0 && $rc -ne 124 ]] || fail "exit $rc" || return
-	[[ "$err" == *TARGET_KUBECONFIG* ]] || fail "stderr: $err"
+	[[ "$err" == *deploy/harvester* ]] || fail "stderr: $err"
 }
 
 # --- kubeconfig.sh ---------------------------------------------------------
