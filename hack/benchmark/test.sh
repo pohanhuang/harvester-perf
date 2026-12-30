@@ -201,6 +201,65 @@ test_wait_stale_kubeconfig() {
 	[[ "$err" == *TARGET_KUBECONFIG* ]] || fail "stderr: $err"
 }
 
+# --- kubeconfig.sh ---------------------------------------------------------
+
+# bootstrap_fixture: throwaway CA in $T/ca.{crt,key}, a server-bootstrap
+# response in $T/bootstrap.json, a Cluster in $T/clusters.json, and a curl stub
+# that prints the response (exit 22 while $T/curl.fail exists).
+bootstrap_fixture() {
+	openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 3650 \
+		-subj /CN=test-ca -keyout "$T/ca.key" -out "$T/ca.crt" 2>/dev/null
+	jq -n --arg ca "$(base64 -w0 "$T/ca.crt")" --arg key "$(base64 -w0 "$T/ca.key")" \
+		'{ServerCA: {Content: $ca}, ClientCA: {Content: $ca}, ClientCAKey: {Content: $key}}' >"$T/bootstrap.json"
+	echo '{"status":{"clusterAddress":"10.0.0.5","token":"tok"}}' >"$T/clusters.json"
+	stub curl '
+echo "$@" >>"$T/curl.log"
+[[ -e "$T/curl.fail" ]] && exit 22
+cat "$T/bootstrap.json"'
+}
+
+kubeconfig_env() {
+	kubectl_stub
+	bootstrap_fixture
+	export SEEDER_NAMESPACE=tink-system SEEDER_KUBECONFIG="$T/seeder"
+}
+
+test_kubeconfig_ok() {
+	kubeconfig_env
+	"$DIR/kubeconfig.sh" hvperf-42 "$T/kc" || fail "exit $?" || return
+	[[ $(stat -c %a "$T/kc") == 600 ]] || fail "mode $(stat -c %a "$T/kc")" || return
+	yq -e '.clusters[0].cluster.server == "https://10.0.0.5:6443"' "$T/kc" >/dev/null || fail "kc: $(cat "$T/kc")" || return
+	yq '.clusters[0].cluster."certificate-authority-data"' "$T/kc" | base64 -d | cmp -s - "$T/ca.crt" || fail "CA differs" || return
+	yq '.users[0].user."client-certificate-data"' "$T/kc" | base64 -d >"$T/client.crt"
+	openssl verify -CAfile "$T/ca.crt" "$T/client.crt" >/dev/null || fail "client cert not signed by ClientCA" || return
+	local subj
+	subj="$(openssl x509 -noout -subject -nameopt sep_multiline -in "$T/client.crt")"
+	[[ "$subj" == *"O=system:masters"* && "$subj" == *"CN=admin"* ]] || fail "subject: $subj" || return
+	openssl x509 -noout -checkend $((6 * 86400)) -in "$T/client.crt" >/dev/null || fail "expires within 6 days" || return
+	! openssl x509 -noout -checkend $((8 * 86400)) -in "$T/client.crt" >/dev/null || fail "valid past 8 days" || return
+	[[ -n $(yq '.users[0].user."client-key-data"' "$T/kc") ]] || fail "no client key" || return
+	grep -qF 'server:tok' "$T/curl.log" || fail "curl.log: $(cat "$T/curl.log")" || return
+	grep -qF 'https://10.0.0.5:9345/v1-rke2/server-bootstrap' "$T/curl.log" || fail "curl.log: $(cat "$T/curl.log")"
+}
+
+test_kubeconfig_missing_status() {
+	kubeconfig_env
+	echo '{"status":{"clusterAddress":"10.0.0.5","token":""}}' >"$T/clusters.json"
+	local err
+	if err="$("$DIR/kubeconfig.sh" hvperf-42 "$T/kc" 2>&1)"; then fail "want non-zero exit"; return; fi
+	[[ "$err" == *token* ]] || fail "stderr: $err" || return
+	[[ ! -e "$T/kc" ]] || fail "out-file written"
+}
+
+test_kubeconfig_bootstrap_fails() {
+	kubeconfig_env
+	touch "$T/curl.fail"
+	local err
+	if err="$("$DIR/kubeconfig.sh" hvperf-42 "$T/kc" 2>&1)"; then fail "want non-zero exit"; return; fi
+	[[ ! -e "$T/kc" && ! -e "$T/kc.tmp" ]] || fail "out-file written" || return
+	[[ "$err" != *tok* ]] || fail "token leaked: $err"
+}
+
 # --- runner ----------------------------------------------------------------
 
 main() {
