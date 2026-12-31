@@ -1,0 +1,100 @@
+{{define "top"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hvperf: {{.Title}}</title>
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; display: flex; }
+nav { width: 14rem; flex: none; padding: 1rem; background: #f4f4f4; min-height: 100vh; box-sizing: border-box; }
+nav a { display: block; padding: .25rem 0; color: #035; text-decoration: none; }
+nav a.current { font-weight: bold; }
+nav strong { display: block; margin-top: 1rem; }
+main { flex: 1; min-width: 0; padding: 1rem 2rem; }
+table { border-collapse: collapse; margin: .5rem 0 1.5rem; }
+th, td { border: 1px solid #ccc; padding: .25rem .5rem; text-align: left; font-size: .9rem; vertical-align: top; }
+.chart { height: 340px; margin-bottom: 1rem; }
+.note, .note a { color: #b00; }
+.notes li { margin: .25rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<nav>
+<a href="{{.Root}}"{{if eq .Current "home"}} class="current"{{end}}>Overview</a>
+<strong>Suites</strong>
+{{range .Suites}}<a href="{{$.Root}}{{.}}/"{{if eq . $.Current}} class="current"{{end}}>{{.}}</a>
+{{end}}{{if .Servers}}<strong>Servers</strong>
+{{range .Servers}}<a href="{{$.Root}}servers/{{.}}/"{{if eq (print "server/" .) $.Current}} class="current"{{end}}>{{.}}</a>
+{{end}}{{end}}</nav>
+<main>
+{{end}}
+
+{{define "home"}}{{template "top" .}}<h1>Harvester benchmarks</h1>
+<p>hvperf runs these suites on bare-metal Harvester, one run per release. Each suite page compares the
+releases, oldest on the left; click a chart point to open its CI run.</p>
+{{if .Rows}}<table>
+<tr><th>Suite</th><th>What it measures</th><th>Versions</th><th>Last run (UTC)</th></tr>
+{{range .Rows}}<tr><td><a href="{{.Suite}}/">{{.Suite}}</a></td><td>{{.About}}</td><td>{{.Versions}}</td><td>{{.LastRun}}</td></tr>
+{{end}}</table>
+{{else}}<p>No results yet.</p>
+{{end}}{{if .Servers}}<h2>Servers</h2>
+<ul>
+{{range .Servers}}<li><a href="servers/{{.}}/">{{.}}</a></li>
+{{end}}</ul>
+{{end}}</main>
+</body>
+</html>
+{{end}}
+
+{{define "server"}}{{template "top" .}}<h1>{{.Title}}</h1>
+<h2>Recorded</h2>
+{{if .HasRecord}}<table>
+{{range .Recorded}}<tr><th>{{index . 0}}</th><td>{{index . 1}}</td></tr>
+{{end}}</table>
+{{else}}<p>Nothing recorded yet. Add it under <code>servers:</code> in <code>config.yaml</code>. This page is public: no credentials or BMC addresses.</p>
+{{end}}<h2>Detected by node-capacity</h2>
+{{if .Detected}}<table>
+<tr><th>Version</th><th>OS</th><th>Kernel</th><th>Kubelet</th><th>CPU cores</th><th>Memory</th></tr>
+{{range .Detected}}<tr><td>{{.Version}}</td><td>{{.OS}}</td><td>{{.Kernel}}</td><td>{{.Kubelet}}</td><td>{{.CPU}}</td><td>{{.Memory}}</td></tr>
+{{end}}</table>
+{{if .Disks}}<h3>Disks ({{.DiskFrom}})</h3>
+<table>
+<tr><th>Device</th><th>Size</th><th>Model</th><th>Type</th></tr>
+{{range .Disks}}<tr><td>{{.Name}}</td><td>{{.Size}}</td><td>{{.Model}}</td><td>{{.Kind}}</td></tr>
+{{end}}</table>
+{{end}}{{else}}<p>No node-capacity results for this server yet.</p>
+{{end}}</main>
+</body>
+</html>
+{{end}}
+
+{{define "suite"}}{{template "top" .}}<h1>{{.Suite}}</h1>
+
+<table>
+<tr><th>Version</th><th>Run at (UTC)</th><th>hvperf</th><th>Inventory</th><th>CI log</th>{{if .HasNotes}}<th>Note</th>{{end}}</tr>
+{{range .Status}}<tr><td>{{.Version}}</td><td>{{.RunAt}}</td><td>{{.Commit}}</td><td>{{range $i, $inv := .Inventories}}{{if $i}}, {{end}}<a href="../servers/{{$inv}}/">{{$inv}}</a>{{end}}</td><td>{{if .RunURL}}<a href="{{.RunURL}}">log</a>{{end}}</td>{{if $.HasNotes}}<td class="note">{{if .NoteLabel}}<a href="#note-{{.Version}}">{{.NoteLabel}}</a>{{end}}</td>{{end}}</tr>
+{{end}}</table>
+
+<p>Oldest version on the left. A gap means that version has no measurement (failed or not run).</p>
+{{range .Figures}}<div class="chart" id="{{.ID}}"></div>
+{{else}}<p>No plottable measurements in the recorded results.</p>
+{{end}}
+{{if .Notes}}<h2>Notes</h2>
+{{range .Notes}}<h3 id="note-{{.Version}}">{{.Version}}</h3>
+<ul class="notes">
+{{range .Notes}}<li><strong>{{.Label}}</strong>: {{.Text}}</li>
+{{end}}</ul>
+{{end}}{{end}}</main>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+const figures = {{.Figures}};
+for (const f of figures || []) {
+  Plotly.newPlot(f.id, f.data, f.layout, {responsive: true});
+  document.getElementById(f.id).on('plotly_click', (ev) => {
+    const url = ev.points[0] && ev.points[0].customdata;
+    if (url) window.open(url, '_blank', 'noopener');
+  });
+}
+</script>
+</body>
+</html>
+{{end}}

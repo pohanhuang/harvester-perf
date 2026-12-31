@@ -1,0 +1,20 @@
+# Read by cmd/runner (what .github/workflows/benchmark.yml runs, in this order) and
+# cmd/plotter (which pages exist).
+# cooldown: sleep between suites so metrics settle (CPU rate windows, cleanup of the
+# previous suite). It is not a workaround for namespace deletion; the runner waits for that.
+cooldown: 300s
+suites:
+  - node-capacity
+  - system-footprint
+  - vm-density
+  - storage-kbench
+  - etcd-benchmark
+  - network-benchmark
+# servers: facts about each seeder inventory, shown on release/servers/<name>/ next to
+# what node-capacity detects (OS, kernel, CPU cores, memory, disks). Free-form key: value.
+# The pages are public: never put credentials or BMC addresses here.
+servers:
+  hp-43:
+    Seeder namespace: tink-system
+    Address pool: vlan2021-static-pool
+    VLAN: "2021"

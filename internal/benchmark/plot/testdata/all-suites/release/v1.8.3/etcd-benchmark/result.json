@@ -1,0 +1,394 @@
+[
+  {
+    "Name": "etcd-benchmark",
+    "Params": [
+      {
+        "Key": "EtcdNamespace",
+        "Value": "kube-system"
+      },
+      {
+        "Key": "EtcdReadyTimeout",
+        "Value": "5m0s"
+      },
+      {
+        "Key": "JobActiveDeadline",
+        "Value": "1h0m0s"
+      },
+      {
+        "Key": "JobPodImageName",
+        "Value": "registry.suse.com/bci/bci-base"
+      },
+      {
+        "Key": "JobPodImageTag",
+        "Value": "15.7"
+      },
+      {
+        "Key": "JobPodNode",
+        "Value": ""
+      },
+      {
+        "Key": "JobPodTTLAfterFinished",
+        "Value": "5m0s"
+      },
+      {
+        "Key": "JobPodReadyTimeout",
+        "Value": "1h0m0s"
+      },
+      {
+        "Key": "JobSuspend",
+        "Value": "false"
+      },
+      {
+        "Key": "LonghornNamespace",
+        "Value": "longhorn-system"
+      },
+      {
+        "Key": "MonitoringAddonName",
+        "Value": "rancher-monitoring"
+      },
+      {
+        "Key": "MonitoringNamespace",
+        "Value": "cattle-monitoring-system"
+      },
+      {
+        "Key": "MonitoringPodMonitorScrapeInterval",
+        "Value": "10s"
+      },
+      {
+        "Key": "MonitoringWaitPodMonitorTimeout",
+        "Value": "10m0s"
+      },
+      {
+        "Key": "NamespaceReadyTimeout",
+        "Value": "5m0s"
+      },
+      {
+        "Key": "PrimaryContainerName",
+        "Value": "hvperf"
+      },
+      {
+        "Key": "EtcdBenchmarkLocalPath",
+        "Value": "/home/po/.hvperf/tools/benchmark"
+      },
+      {
+        "Key": "EtcdBenchmarkOutputFormat",
+        "Value": "--report-perfdash"
+      },
+      {
+        "Key": "EtcdctlLocalPath",
+        "Value": "/home/po/.hvperf/tools/etcdctl"
+      },
+      {
+        "Key": "EtcdctlOutputFormat",
+        "Value": "json"
+      },
+      {
+        "Key": "EtcdEndpoints",
+        "Value": "https://127.0.0.1:2379"
+      },
+      {
+        "Key": "EtcdMetricsPath",
+        "Value": "/metrics"
+      },
+      {
+        "Key": "EtcdMetricsPortName",
+        "Value": "metrics"
+      },
+      {
+        "Key": "EtcdMetricsScheme",
+        "Value": "http"
+      },
+      {
+        "Key": "EtcdRemoteCopyTargetDir",
+        "Value": "/usr/local/bin/"
+      },
+      {
+        "Key": "EtcdRemoteTLSCertDir",
+        "Value": "/host/rancher/rke2/server/tls/etcd"
+      },
+      {
+        "Key": "CheckPerfLoadSize",
+        "Value": "s"
+      },
+      {
+        "Key": "PutLoadSize",
+        "Value": "10000"
+      },
+      {
+        "Key": "PutKeySize",
+        "Value": "8"
+      },
+      {
+        "Key": "PutValSize",
+        "Value": "256"
+      },
+      {
+        "Key": "GRPCConnCount",
+        "Value": "1"
+      },
+      {
+        "Key": "GRPCClientCount",
+        "Value": "1"
+      }
+    ],
+    "RunID": "20261230203510",
+    "Results": [
+      {
+        "CmdResults": [
+          {
+            "Cmd": "etcdctl endpoint status -w json --endpoints https://127.0.0.1:2379 --cacert /host/rancher/rke2/server/tls/etcd/server-ca.crt --cert /host/rancher/rke2/server/tls/etcd/server-client.crt --key /host/rancher/rke2/server/tls/etcd/server-client.key",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": [
+              {
+                "Endpoint": "https://127.0.0.1:2379",
+                "Status": {
+                  "header": {
+                    "cluster_id": 1696440425534868852,
+                    "member_id": 8689166561679076117,
+                    "revision": 76235,
+                    "raft_term": 2
+                  },
+                  "version": "3.6.14",
+                  "dbSize": 78462976,
+                  "leader": 8689166561679076117,
+                  "raftIndex": 78440,
+                  "raftTerm": 2,
+                  "raftAppliedIndex": 78440,
+                  "dbSizeInUse": 28798976,
+                  "storageVersion": "3.6.0",
+                  "dbSizeQuota": 2147483648,
+                  "downgradeInfo": {}
+                }
+              }
+            ],
+            "Stderr": ""
+          },
+          {
+            "Cmd": "etcdctl endpoint health -w json --endpoints https://127.0.0.1:2379 --cacert /host/rancher/rke2/server/tls/etcd/server-ca.crt --cert /host/rancher/rke2/server/tls/etcd/server-client.crt --key /host/rancher/rke2/server/tls/etcd/server-client.key",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": [
+              {
+                "endpoint": "https://127.0.0.1:2379",
+                "health": true,
+                "took": "20.64645ms"
+              }
+            ],
+            "Stderr": ""
+          },
+          {
+            "Cmd": "etcdctl member list -w json --endpoints https://127.0.0.1:2379 --cacert /host/rancher/rke2/server/tls/etcd/server-ca.crt --cert /host/rancher/rke2/server/tls/etcd/server-client.crt --key /host/rancher/rke2/server/tls/etcd/server-client.key",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": {
+              "header": {
+                "cluster_id": 1696440425534868852,
+                "member_id": 8689166561679076117,
+                "raft_term": 2
+              },
+              "members": [
+                {
+                  "ID": 8689166561679076117,
+                  "name": "hp-43-tink-system-8322ede0",
+                  "peerURLs": [
+                    "https://10.115.252.163:2380"
+                  ],
+                  "clientURLs": [
+                    "https://10.115.252.163:2379"
+                  ]
+                }
+              ]
+            },
+            "Stderr": ""
+          }
+        ],
+        "CaseName": "etcd healthcheck",
+        "DateTimeStart": "2026-12-30T20:45:12.822791331Z",
+        "DateTimeEnd": "2026-12-30T20:45:13.254926356Z",
+        "Err": "",
+        "State": "PASS",
+        "Verbose": false
+      },
+      {
+        "CmdResults": [
+          {
+            "Cmd": "/bin/bash -c rm -f /artifacts/*.json && benchmark --conns 1 --clients 1 put --key-size 8 --sequential-keys --total 10000 --val-size 256 --endpoints https://127.0.0.1:2379 --cacert /host/rancher/rke2/server/tls/etcd/server-ca.crt --cert /host/rancher/rke2/server/tls/etcd/server-client.crt --key /host/rancher/rke2/server/tls/etcd/server-client.key --report-perfdash",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": {
+              "version": "v1",
+              "dataItems": [
+                {
+                  "data": {
+                    "Perc50": 1.5844,
+                    "Perc90": 3.521,
+                    "Perc99": 5.1964
+                  },
+                  "labels": {
+                    "Operation": "PUT"
+                  },
+                  "unit": "ms"
+                }
+              ]
+            },
+            "Stderr": ""
+          },
+          {
+            "Cmd": "/bin/bash -c rm -f /artifacts/*.json && benchmark --conns 1 --clients 1 range hvperf-probe --consistency l --total 10000 --endpoints https://127.0.0.1:2379 --cacert /host/rancher/rke2/server/tls/etcd/server-ca.crt --cert /host/rancher/rke2/server/tls/etcd/server-client.crt --key /host/rancher/rke2/server/tls/etcd/server-client.key --report-perfdash",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": {
+              "version": "v1",
+              "dataItems": [
+                {
+                  "data": {
+                    "Perc50": 0.5565,
+                    "Perc90": 0.6406,
+                    "Perc99": 1.3542
+                  },
+                  "labels": {
+                    "Operation": "RANGE"
+                  },
+                  "unit": "ms"
+                }
+              ]
+            },
+            "Stderr": ""
+          },
+          {
+            "Cmd": "/bin/bash -c rm -f /artifacts/*.json && benchmark --conns 1 --clients 1 range hvperf-probe --consistency s --total 10000 --endpoints https://127.0.0.1:2379 --cacert /host/rancher/rke2/server/tls/etcd/server-ca.crt --cert /host/rancher/rke2/server/tls/etcd/server-client.crt --key /host/rancher/rke2/server/tls/etcd/server-client.key --report-perfdash",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": {
+              "version": "v1",
+              "dataItems": [
+                {
+                  "data": {
+                    "Perc50": 0.5024,
+                    "Perc90": 0.5883,
+                    "Perc99": 0.9796
+                  },
+                  "labels": {
+                    "Operation": "RANGE"
+                  },
+                  "unit": "ms"
+                }
+              ]
+            },
+            "Stderr": ""
+          }
+        ],
+        "CaseName": "etcd benchmark (serial)",
+        "DateTimeStart": "2026-12-30T20:45:13.255121991Z",
+        "DateTimeEnd": "2026-12-30T20:45:44.853207535Z",
+        "Err": "",
+        "State": "PASS",
+        "Verbose": false
+      },
+      {
+        "CmdResults": [
+          {
+            "Cmd": "/bin/bash -c rm -f /artifacts/*.json && benchmark --conns 100 --clients 500 put --key-size 8 --sequential-keys --total 50000 --val-size 256 --endpoints https://127.0.0.1:2379 --cacert /host/rancher/rke2/server/tls/etcd/server-ca.crt --cert /host/rancher/rke2/server/tls/etcd/server-client.crt --key /host/rancher/rke2/server/tls/etcd/server-client.key --report-perfdash",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": {
+              "version": "v1",
+              "dataItems": [
+                {
+                  "data": {
+                    "Perc50": 20.839,
+                    "Perc90": 31.659,
+                    "Perc99": 46.3582
+                  },
+                  "labels": {
+                    "Operation": "PUT"
+                  },
+                  "unit": "ms"
+                }
+              ]
+            },
+            "Stderr": ""
+          },
+          {
+            "Cmd": "/bin/bash -c rm -f /artifacts/*.json && benchmark --conns 100 --clients 500 range hvperf-probe --consistency l --total 50000 --endpoints https://127.0.0.1:2379 --cacert /host/rancher/rke2/server/tls/etcd/server-ca.crt --cert /host/rancher/rke2/server/tls/etcd/server-client.crt --key /host/rancher/rke2/server/tls/etcd/server-client.key --report-perfdash",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": {
+              "version": "v1",
+              "dataItems": [
+                {
+                  "data": {
+                    "Perc50": 8.5719,
+                    "Perc90": 18.4384,
+                    "Perc99": 55.9491
+                  },
+                  "labels": {
+                    "Operation": "RANGE"
+                  },
+                  "unit": "ms"
+                }
+              ]
+            },
+            "Stderr": ""
+          },
+          {
+            "Cmd": "/bin/bash -c rm -f /artifacts/*.json && benchmark --conns 100 --clients 500 range hvperf-probe --consistency s --total 50000 --endpoints https://127.0.0.1:2379 --cacert /host/rancher/rke2/server/tls/etcd/server-ca.crt --cert /host/rancher/rke2/server/tls/etcd/server-client.crt --key /host/rancher/rke2/server/tls/etcd/server-client.key --report-perfdash",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": {
+              "version": "v1",
+              "dataItems": [
+                {
+                  "data": {
+                    "Perc50": 3.5564,
+                    "Perc90": 11.6959,
+                    "Perc99": 37.8323
+                  },
+                  "labels": {
+                    "Operation": "RANGE"
+                  },
+                  "unit": "ms"
+                }
+              ]
+            },
+            "Stderr": ""
+          }
+        ],
+        "CaseName": "etcd benchmark (concurrent)",
+        "DateTimeStart": "2026-12-30T20:45:44.853258214Z",
+        "DateTimeEnd": "2026-12-30T20:45:50.113252956Z",
+        "Err": "",
+        "State": "PASS",
+        "Verbose": false
+      },
+      {
+        "CmdResults": [
+          {
+            "Cmd": "etcdctl check perf --endpoints https://127.0.0.1:2379 --cacert /host/rancher/rke2/server/tls/etcd/server-ca.crt --cert /host/rancher/rke2/server/tls/etcd/server-client.crt --key /host/rancher/rke2/server/tls/etcd/server-client.key -w json --load s",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": "PASS: Throughput is 151 writes/s\nPASS: Slowest request took 0.023866s\nPASS: Stddev is 0.001754s\nPASS\n",
+            "Stderr": ""
+          }
+        ],
+        "CaseName": "etcd check perf",
+        "DateTimeStart": "2026-12-30T20:45:50.113300744Z",
+        "DateTimeEnd": "2026-12-30T20:46:50.360425353Z",
+        "Err": "",
+        "State": "PASS",
+        "Verbose": false
+      },
+      {
+        "CaseName": "etcd monitoring (promql)",
+        "DateTimeStart": "2026-12-30T20:46:50.360453138Z",
+        "DateTimeEnd": "2026-12-30T20:46:50.360453292Z",
+        "Err": "failed to get prometheus targets... retrying: Get \"https://10.115.252.162:6443/api/v1/namespaces/cattle-monitoring-system/services/rancher-monitoring-prometheus:9090/proxy/api/v1/targets\": context deadline exceeded\ncontext deadline exceeded",
+        "State": "SKIP",
+        "Verbose": false
+      }
+    ],
+    "Verbose": false,
+    "Err": ""
+  }
+]

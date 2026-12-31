@@ -1,0 +1,15 @@
+{
+  "harvesterVersion": "v1.8.3",
+  "imageURL": "http://10.115.1.6/iso",
+  "hvperfCommit": "4a816a70bb83c12807f06ef8b25001db3e9fec94",
+  "suite": "vm-density",
+  "cluster": "hvperf-52818996955",
+  "inventories": [
+    "hp-43"
+  ],
+  "nodeCount": 1,
+  "runURL": "https://example.test/run/1",
+  "startedAt": "2026-12-30T19:59:27Z",
+  "finishedAt": "2026-12-30T20:05:40Z",
+  "exitCode": 0
+}

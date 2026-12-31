@@ -1,0 +1,15 @@
+{
+  "harvesterVersion": "v1.9.0",
+  "imageURL": "http://h/iso",
+  "hvperfCommit": "4a816a70bb83c12807f06ef8b25001db3e9fec94",
+  "suite": "system-footprint",
+  "cluster": "hvperf-1",
+  "inventories": [
+    "hp-43"
+  ],
+  "nodeCount": 1,
+  "runURL": "https://github.com/x/actions/runs/v1.9.0",
+  "startedAt": "2026-12-30T01:02:03Z",
+  "finishedAt": "2026-12-30T01:12:03Z",
+  "exitCode": 0
+}

@@ -1,4 +1,4 @@
-results/
+/results/
 *.swp
 bin
 dist
@@ -6,3 +6,4 @@ dist
 .claude
 /dist-*/
 __pycache__
+/site/
