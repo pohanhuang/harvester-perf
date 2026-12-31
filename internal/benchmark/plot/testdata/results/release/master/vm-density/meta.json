@@ -1,0 +1,15 @@
+{
+  "harvesterVersion": "master",
+  "imageURL": "http://h/iso",
+  "hvperfCommit": "4a816a7",
+  "suite": "vm-density",
+  "cluster": "hvperf-1",
+  "inventories": [
+    "hp-43"
+  ],
+  "nodeCount": 1,
+  "runURL": "https://github.com/x/actions/runs/master",
+  "startedAt": "2026-12-30T01:02:03Z",
+  "finishedAt": "2026-12-30T01:12:03Z",
+  "exitCode": 1
+}
