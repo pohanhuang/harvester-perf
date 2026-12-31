@@ -6,3 +6,4 @@ dist
 .claude
 /dist-*/
 __pycache__
+/site/

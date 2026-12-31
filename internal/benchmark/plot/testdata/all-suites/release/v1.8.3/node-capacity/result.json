@@ -1,0 +1,89 @@
+[
+  {
+    "Name": "node-capacity",
+    "Params": null,
+    "RunID": "20261230194857",
+    "Results": [
+      {
+        "K8sResourceResults": [
+          {
+            "Resource": "node",
+            "Subject": "hp-43-tink-system",
+            "Data": {
+              "architecture": "amd64",
+              "container.runtime": "containerd://2.2.10-k3s1",
+              "cpu.allocatable": "46820m",
+              "cpu.capacity": "48",
+              "ephemeral-storage.allocatable": "149527126718",
+              "ephemeral-storage.capacity": "153707984Ki",
+              "kernel.version": "6.12.0-160000.42-default",
+              "kubelet.version": "v1.35.10+rke2r1",
+              "memory.allocatable": "131841592Ki",
+              "memory.capacity": "131841592Ki",
+              "os.image": "Harvester v1.8.3",
+              "pods.capacity": "200",
+              "pods.running": "74"
+            },
+            "Err": ""
+          }
+        ],
+        "CaseName": "node os info",
+        "DateTimeStart": "2026-12-30T19:48:57.409538058Z",
+        "DateTimeEnd": "2026-12-30T19:48:57.439897553Z",
+        "Err": "",
+        "State": "PASS",
+        "Verbose": false
+      },
+      {
+        "CmdResults": [
+          {
+            "Cmd": "nsenter --target 1 --mount -- lsblk -o NAME,KNAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS,TYPE,PKNAME,ROTA,MODEL -J",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": {
+              "blockdevices": [
+                {
+                  "name": "loop0",
+                  "size": "3G",
+                  "type": "loop",
+                  "rota": false,
+                  "model": null
+                },
+                {
+                  "name": "sda",
+                  "size": "1.4T",
+                  "type": "disk",
+                  "rota": true,
+                  "model": "LOGICAL VOLUME"
+                },
+                {
+                  "name": "sdb",
+                  "size": "50G",
+                  "type": "disk",
+                  "rota": true,
+                  "model": "VIRTUAL-DISK"
+                },
+                {
+                  "name": "nvme0n1",
+                  "size": "931.5G",
+                  "type": "disk",
+                  "rota": false,
+                  "model": "Samsung SSD 990 EVO 1TB"
+                }
+              ]
+            },
+            "Stderr": ""
+          }
+        ],
+        "CaseName": "node disk info",
+        "DateTimeStart": "2026-12-30T19:48:57.458925911Z",
+        "DateTimeEnd": "2026-12-30T19:49:27.619497518Z",
+        "Err": "",
+        "State": "PASS",
+        "Verbose": false
+      }
+    ],
+    "Verbose": false,
+    "Err": ""
+  }
+]

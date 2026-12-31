@@ -1,8 +1,11 @@
 name: benchmark
 
-# Install Harvester on bare metal through seeder, run hvperf suites, push the raw
-# results to the results repo (vars.RESULTS_REPO), then delete the cluster.
-# Scripts: hack/benchmark/. Setup: DEVELOPMENT.md "Benchmark CI".
+# cmd/runner installs Harvester on bare metal through seeder, runs the hvperf suites
+# from hack/benchmark/config.yaml, and deletes the cluster. hvperf, the runner and the
+# plotter are all built from this checkout (the dispatched ref), so the result reader
+# always matches the hvperf that wrote the results. The raw results and the rendered
+# pages are uploaded as the run's artifacts; nothing is committed to this repo.
+# Setup: DEVELOPMENT.md "Benchmark CI".
 
 on:
   workflow_dispatch:
@@ -15,11 +18,32 @@ on:
         description: Base URL holding <version>/harvester-<version>-amd64.iso
         default: http://10.115.1.6/iso
         type: string
-      suites:
-        description: Comma-separated hvperf suites, one hvperf run each
-        default: node-capacity,system-footprint,vm-density,storage-kbench,network-benchmark,etcd-benchmark
-        type: string
-      config:
+      # one checkbox per suite; a suite runs when it is checked AND in config.yaml
+      run-node-capacity:
+        description: node-capacity
+        default: true
+        type: boolean
+      run-system-footprint:
+        description: system-footprint
+        default: true
+        type: boolean
+      run-vm-density:
+        description: vm-density
+        default: true
+        type: boolean
+      run-storage-kbench:
+        description: storage-kbench
+        default: true
+        type: boolean
+      run-etcd-benchmark:
+        description: etcd-benchmark
+        default: true
+        type: boolean
+      run-network-benchmark:
+        description: network-benchmark
+        default: true
+        type: boolean
+      hvperfConfig:
         description: hvperf --config file, path in this repo (empty = suite defaults)
         default: ""
         type: string
@@ -38,27 +62,35 @@ concurrency:
 
 jobs:
   benchmark:
-    # runner labels as a JSON array; override with repo variable RUNNER_LABELS,
-    # e.g. '["self-hosted","Linux","X64"]' for a runner registered without the hvperf label
-    runs-on: ${{ fromJSON(vars.RUNNER_LABELS || '["self-hosted","hvperf"]') }}
+    # runner labels as a JSON array; override with repo variable RUNNER_LABELS
+    runs-on: ${{ fromJSON(vars.RUNNER_LABELS || '["self-hosted","Linux","X64"]') }}
     timeout-minutes: 720
     env:
+      CONFIG: hack/benchmark/config.yaml
       SEEDER_NAMESPACE: tink-system
       INVENTORY: hp-43
       ADDRESS_POOL: vlan2021-static-pool
       VLAN_ID: "2021"
       NODE_COUNT: "1"
-      # paths on the runner
-      TARGET_KUBECONFIG: ${{ vars.TARGET_KUBECONFIG }}
-      RESULTS_REPO: ${{ vars.RESULTS_REPO }}
       RUN_ID: ${{ github.run_id }}
       CLUSTER_NAME: hvperf-${{ github.run_id }}
       VERSION: ${{ inputs.version }}
       IMAGE_URL: ${{ inputs.imageURL }}
-      SUITES: ${{ inputs.suites }}
-      CONFIG: ${{ inputs.config }}
+      HVPERF_CONFIG: ${{ inputs.hvperfConfig }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Build runner
+        run: go build -o "$RUNNER_TEMP/runner" ./cmd/runner
 
       - name: Seeder kubeconfig
         env:
@@ -67,73 +99,66 @@ jobs:
           [[ -n "$SEEDER_KUBECONFIG_DATA" ]] || { echo "secret SEEDER_KUBECONFIG is not set" >&2; exit 1; }
           umask 077
           printf '%s\n' "$SEEDER_KUBECONFIG_DATA" >"$RUNNER_TEMP/seeder.kubeconfig"
-          echo "SEEDER_KUBECONFIG=$RUNNER_TEMP/seeder.kubeconfig" >>"$GITHUB_ENV"
 
+      # suites checked AND in config.yaml, ISO exists, inventory free; before the slow build
       - name: Preflight
-        run: hack/benchmark/preflight.sh >>"$GITHUB_ENV"
+        env:
+          CHECKED: >-
+            ${{ inputs.run-node-capacity && 'node-capacity' || '' }}
+            ${{ inputs.run-system-footprint && 'system-footprint' || '' }}
+            ${{ inputs.run-vm-density && 'vm-density' || '' }}
+            ${{ inputs.run-storage-kbench && 'storage-kbench' || '' }}
+            ${{ inputs.run-etcd-benchmark && 'etcd-benchmark' || '' }}
+            ${{ inputs.run-network-benchmark && 'network-benchmark' || '' }}
+        run: |
+          read -ra checked <<<"$CHECKED"
+          only="$(IFS=,; echo "${checked[*]}")"
+          [[ -n "$only" ]] || { echo "::error::no suite checked"; exit 1; }
+          args=(--config "$CONFIG" --results results --hvperf dist/hvperf
+            --kubeconfig "$RUNNER_TEMP/target.kubeconfig" --only "$only"
+            --seeder-kubeconfig "$RUNNER_TEMP/seeder.kubeconfig" --seeder-namespace "$SEEDER_NAMESPACE"
+            --cluster "$CLUSTER_NAME" --run-id "$RUN_ID" --inventory "$INVENTORY"
+            --address-pool "$ADDRESS_POOL" --vlan-id "$VLAN_ID" --node-count "$NODE_COUNT"
+            --version "$VERSION" --image-url "$IMAGE_URL"
+            --hvperf-commit "$GITHUB_SHA"
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
+          [[ -n "$HVPERF_CONFIG" ]] && args+=(--hvperf-config "$HVPERF_CONFIG")
+          printf '%s\n' "${args[@]}" >"$RUNNER_TEMP/runner.args"
+          "$RUNNER_TEMP/runner" --dry-run "${args[@]}"
 
       - name: Build hvperf and tools
         run: |
           make go/build dist/tools
           ./dist/hvperf tool install -t dist/hvperf-tools-*.tar.gz
 
-      - name: Create cluster
-        id: create
-        run: envsubst <hack/benchmark/cluster.yaml | kubectl --kubeconfig "$SEEDER_KUBECONFIG" apply -f -
-
-      - name: Wait for Harvester
-        run: hack/benchmark/wait.sh "$CLUSTER_NAME"
-
-      - name: Run suites
+      # create the cluster, wait, enable monitoring, run the suites, delete the cluster
+      - name: Run benchmark
         id: run
+        env:
+          KEEP_CLUSTER: ${{ inputs.keep-cluster }}
         run: |
-          rm -rf "$RUNNER_TEMP/hvperf-out"
-          HVPERF=./dist/hvperf hack/benchmark/run-suites.sh "$RUNNER_TEMP/hvperf-out" "$SUITES"
+          mapfile -t args <"$RUNNER_TEMP/runner.args"
+          [[ "$KEEP_CLUSTER" == true ]] && args+=(--keep-cluster)
+          "$RUNNER_TEMP/runner" "${args[@]}"
 
-      - name: Resolve results repo
-        id: repo
-        if: steps.run.outcome == 'success'
-        run: |
-          echo "owner=${RESULTS_REPO%%/*}" >>"$GITHUB_OUTPUT"
-          echo "name=${RESULTS_REPO#*/}" >>"$GITHUB_OUTPUT"
+      # also after a runner error: keep whatever suites finished
+      - name: Render pages
+        if: always() && steps.run.outcome != 'skipped'
+        run: go run ./cmd/plotter --config "$CONFIG" --results results --out site
 
-      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        id: token
-        if: steps.run.outcome == 'success'
+      - name: Upload results and pages
+        if: always() && steps.run.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          client-id: ${{ vars.APP_CLIENT_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-          owner: ${{ steps.repo.outputs.owner }}
-          repositories: ${{ steps.repo.outputs.name }}
-          permission-contents: write
+          name: benchmark-${{ inputs.version }}-${{ github.run_id }}
+          path: |
+            results/
+            site/
+          if-no-files-found: warn
 
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: steps.run.outcome == 'success'
-        with:
-          repository: ${{ vars.RESULTS_REPO }}
-          token: ${{ steps.token.outputs.token }}
-          path: results
-
-      - name: Publish results
-        if: steps.run.outcome == 'success'
-        run: |
-          HVPERF_COMMIT="$(git rev-parse HEAD)" \
-          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            hack/benchmark/publish.sh "$RUNNER_TEMP/hvperf-out" results
-          cd results
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add runs
-          git commit -m "results: $VERSION run $RUN_ID"
-          for _ in 1 2 3; do
-            git push && exit 0
-            git pull --rebase
-          done
-          exit 1
-
+      # the runner deletes the cluster itself; this covers a runner killed by a cancel or timeout
       - name: Delete cluster
-        if: always() && !inputs.keep-cluster && steps.create.outcome != 'skipped'
+        if: always() && !inputs.keep-cluster && steps.run.outcome != 'skipped'
         run: >-
-          kubectl --kubeconfig "$SEEDER_KUBECONFIG" -n "$SEEDER_NAMESPACE"
-          delete clusters.metal.harvesterhci.io "$CLUSTER_NAME"
-          --ignore-not-found --wait --timeout=15m
+          "$RUNNER_TEMP/runner" --delete-only --seeder-kubeconfig "$RUNNER_TEMP/seeder.kubeconfig"
+          --seeder-namespace "$SEEDER_NAMESPACE" --cluster "$CLUSTER_NAME"

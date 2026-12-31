@@ -32,7 +32,9 @@ Everything you need to know about developing and contributing to this project.
 │   ├── resourcefootprint/ # system-footprint suite
 │   ├── storage/           # storage-kbench suite
 │   └── options/           # GlobalOptions and the viper decode helpers for suite options structs
-├── hack/benchmark/        # scripts behind .github/workflows/benchmark.yml (see Benchmark CI)
+├── cmd/runner/, cmd/plotter/  # Benchmark CI: run suites on a seeder cluster, render the pages
+├── internal/benchmark/    # Benchmark CI packages: cluster (seeder), runner, results, plot, config
+├── hack/benchmark/        # config.yaml read by the runner and the plotter (see Benchmark CI)
 ├── skills/hvperf/         # agent skill shipped with the binary; references/METRICS.md explains the metrics
 ├── Dockerfile             # multi-stage: etcd tools + hvperf -> BCI base runtime
 └── Makefile               # containerised build, test and tools targets
@@ -73,28 +75,28 @@ To build natively instead, Go 1.26+ works directly: `go build -o hvperf .`
 ## Benchmark CI
 
 `.github/workflows/benchmark.yml` (manual `workflow_dispatch`) installs Harvester on bare metal
-through [seeder](https://github.com/harvester/seeder), runs hvperf, and pushes the raw results to
-a separate results repo. Steps, each a script in `hack/benchmark/`:
+through [seeder](https://github.com/harvester/seeder), runs hvperf, and uploads the results and the
+rendered pages as the run's artifacts. hvperf, `cmd/runner` and `cmd/plotter` are all built from the
+dispatched ref, so the plotter always reads the result types of the hvperf that wrote them.
 
-1. `preflight.sh`: `<imageURL>/<version>/harvester-<version>-amd64.iso` exists (otherwise lists the
-   version directories) and the inventory is not used by another seeder `Cluster`.
-2. Apply `cluster.yaml` as `Cluster` `hvperf-<run_id>` (1 node, inventory `hp-43`, namespace
-   `tink-system`, values in the workflow `env`).
-3. `wait.sh`: `Cluster` reaches `clusterRunning`; `kubeconfig.sh` builds the cluster's admin kubeconfig
-   from the `Cluster` token (seeder's `server-bootstrap` call, client cert valid `CERT_DAYS`, default 7);
-   then `deploy/harvester` rolls out.
-4. `monitoring.sh`: enables the `rancher-monitoring` add-on (always; `system-footprint` and
-   `vm-density` fail without it), waits for `AddonDeploySuccessful` and Prometheus `/-/ready`, then
-   `MONITORING_WARMUP` (default 300 s) so the 5m query windows have data. The footprint therefore
-   includes `cattle-monitoring-system`.
-5. `run-suites.sh`: one `hvperf run <suite> -o json` per suite; a failed suite is recorded, not
-   fatal.
-6. `publish.sh`: writes `runs/<version>/<suite>/<YYYYMMDDTHHMMSSZ>-<run_id>/{result.json,meta.json}`
-   in the results repo (append-only), then the workflow commits and pushes.
-7. Delete the `Cluster`, unless `keep-cluster` is set.
+`cmd/runner` does the whole run in Go (`internal/benchmark/cluster` for seeder):
 
-Inputs: `version`, `imageURL`, `suites` (default: all), `config` (hvperf `--config`),
-`keep-cluster`. One run at a time (`concurrency: hvperf-baremetal`).
+1. Preflight, before the hvperf build: the selected suites are in `hack/benchmark/config.yaml`,
+   `<imageURL>/<version>/harvester-<version>-amd64.iso` exists, and the inventory is not used by
+   another seeder `Cluster`.
+2. Creates `Cluster` `hvperf-<run_id>` (1 node, inventory `hp-43`, namespace `tink-system`, values in
+   the workflow `env`), waits for `clusterRunning` and `deploy/harvester`, and builds the cluster's
+   admin kubeconfig from the RKE2 bootstrap CAs (seeder does not store one).
+3. Enables `rancher-monitoring`, waits for Prometheus, then a 5 min warmup.
+4. One `hvperf run <suite> -o json` per suite, `cooldown` apart, waiting while hvperf's namespace is
+   still being deleted. A failed suite is recorded, not fatal.
+5. Writes `results/release/<version>/<suite>/{result.json,meta.json}` and deletes the `Cluster` on
+   every path, unless `keep-cluster`. A last step runs `runner --delete-only` in case the runner was
+   killed.
+
+`cmd/plotter` renders `results/` into static Plotly pages (`--out site`): an overview, one page per
+suite with the versions on the X axis, and one page per server (`servers:` in the config plus what
+node-capacity detected).
 
 `meta.json` records `harvesterVersion`, `imageURL`, `hvperfCommit`, `suite`, `cluster`,
 `inventories`, `nodeCount`, `runURL`, `startedAt`, `finishedAt` and `exitCode`. `exitCode` is
@@ -103,20 +105,18 @@ missing when hvperf printed no valid JSON.
 
 Setup:
 
-- Self-hosted runner with labels `self-hosted, hvperf` (or set repo variable `RUNNER_LABELS` to a
-  JSON array of its labels, e.g. `["self-hosted","Linux","X64"]`), Docker with BuildKit, `kubectl`, `jq`,
-  `envsubst`, `openssl`, and network access to seeder, the ISO server and the installed cluster
-  (VIP ports 9345 and 6443).
+- Self-hosted runner registered to this repo (labels in repo variable `RUNNER_LABELS`, a JSON
+  array, default `["self-hosted","Linux","X64"]`), Docker with BuildKit, and network access to
+  seeder, the ISO server and the installed cluster (VIP ports 9345 and 6443).
 - Secret `SEEDER_KUBECONFIG`: the seeder management kubeconfig as is
   (`gh secret set SEEDER_KUBECONFIG < <file>`); written to `$RUNNER_TEMP` with mode 0600 at run time.
-- Repo variables: `RESULTS_REPO` (`<owner>/ci-performance-benchmarks`), `APP_CLIENT_ID`.
-- Secret `APP_PRIVATE_KEY`: a GitHub App installed on `RESULTS_REPO` with contents write.
 
 Limits: with one node, `network-benchmark` client and server share the node and etcd has a
-single member, so those numbers are not cross-node.
+single member, so those numbers are not cross-node. Artifacts expire, and the pages of one run show
+only that run's version.
 
-Tests: `bash hack/benchmark/test.sh` (offline, stubs `curl`, `kubectl` and `hvperf`) and
-`shellcheck hack/benchmark/*.sh`, both run by `build.yml`.
+Tests: `go test ./internal/benchmark/... ./cmd/...` (part of `make go/test`); seeder, Kubernetes and
+the RKE2 bootstrap endpoint are faked.
 
 ## Adding a suite
 

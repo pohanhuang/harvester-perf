@@ -1,0 +1,1996 @@
+[
+  {
+    "Name": "storage-kbench",
+    "Params": [
+      {
+        "Key": "EtcdNamespace",
+        "Value": "kube-system"
+      },
+      {
+        "Key": "EtcdReadyTimeout",
+        "Value": "5m0s"
+      },
+      {
+        "Key": "JobActiveDeadline",
+        "Value": "1h0m0s"
+      },
+      {
+        "Key": "JobPodImageName",
+        "Value": "registry.suse.com/bci/bci-base"
+      },
+      {
+        "Key": "JobPodImageTag",
+        "Value": "15.7"
+      },
+      {
+        "Key": "JobPodNode",
+        "Value": ""
+      },
+      {
+        "Key": "JobPodTTLAfterFinished",
+        "Value": "5m0s"
+      },
+      {
+        "Key": "JobPodReadyTimeout",
+        "Value": "1h0m0s"
+      },
+      {
+        "Key": "JobSuspend",
+        "Value": "false"
+      },
+      {
+        "Key": "LonghornNamespace",
+        "Value": "longhorn-system"
+      },
+      {
+        "Key": "MonitoringAddonName",
+        "Value": "rancher-monitoring"
+      },
+      {
+        "Key": "MonitoringNamespace",
+        "Value": "cattle-monitoring-system"
+      },
+      {
+        "Key": "MonitoringPodMonitorScrapeInterval",
+        "Value": "10s"
+      },
+      {
+        "Key": "MonitoringWaitPodMonitorTimeout",
+        "Value": "10m0s"
+      },
+      {
+        "Key": "NamespaceReadyTimeout",
+        "Value": "5m0s"
+      },
+      {
+        "Key": "PrimaryContainerName",
+        "Value": "hvperf"
+      },
+      {
+        "Key": "BandwidthBlockSize",
+        "Value": "128K"
+      },
+      {
+        "Key": "BandwidthIoDepth",
+        "Value": "16"
+      },
+      {
+        "Key": "BandwidthNumJobs",
+        "Value": "4"
+      },
+      {
+        "Key": "CPUIdleProf",
+        "Value": "disabled"
+      },
+      {
+        "Key": "IOPSBlockSize",
+        "Value": "4K"
+      },
+      {
+        "Key": "IOPSIoDepth",
+        "Value": "32"
+      },
+      {
+        "Key": "IOPSNumJobs",
+        "Value": "4"
+      },
+      {
+        "Key": "KBenchImageName",
+        "Value": "longhornio/kbench"
+      },
+      {
+        "Key": "KBenchImageTag",
+        "Value": "main-head"
+      },
+      {
+        "Key": "KBenchLimitCPU",
+        "Value": "4"
+      },
+      {
+        "Key": "KBenchLimitMem",
+        "Value": "512Mi"
+      },
+      {
+        "Key": "KBenchRequestCPU",
+        "Value": "4"
+      },
+      {
+        "Key": "KBenchRequestMem",
+        "Value": "256Mi"
+      },
+      {
+        "Key": "KBenchOutputFormat",
+        "Value": "json"
+      },
+      {
+        "Key": "LatencyBlockSize",
+        "Value": "4K"
+      },
+      {
+        "Key": "LatencyIoDepth",
+        "Value": "1"
+      },
+      {
+        "Key": "LatencyNumJobs",
+        "Value": "1"
+      },
+      {
+        "Key": "Mode",
+        "Value": "full"
+      },
+      {
+        "Key": "PVCBoundTimeout",
+        "Value": "5m0s"
+      },
+      {
+        "Key": "PVCStorageClassName",
+        "Value": ""
+      },
+      {
+        "Key": "PVCStorageSize",
+        "Value": "33Gi"
+      },
+      {
+        "Key": "SidecarContainerName",
+        "Value": "sidecar"
+      },
+      {
+        "Key": "TestSize",
+        "Value": "30G"
+      }
+    ],
+    "RunID": "20261230201040",
+    "Results": [
+      {
+        "CmdResults": [
+          {
+            "Cmd": "cat /temp/test_device-read-iops.json",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": {
+              "fio version": "fio-3.42",
+              "timestamp": 1798661728,
+              "timestamp_ms": 1798661728599,
+              "time": "Wed Dec 30 20:15:28 2026",
+              "global options": {
+                "filename": "/volume/hvperf-20261230201040.perf",
+                "size": "30G"
+              },
+              "jobs": [
+                {
+                  "jobname": "rand-read-iops",
+                  "groupid": 0,
+                  "job_start": 1798661668349,
+                  "error": 0,
+                  "eta": 0,
+                  "elapsed": 61,
+                  "job options": {
+                    "rw": "randread",
+                    "bs": "4K",
+                    "iodepth": "32",
+                    "numjobs": "4",
+                    "norandommap": "1",
+                    "stonewall": "1",
+                    "randrepeat": "0",
+                    "verify": "0",
+                    "ioengine": "libaio",
+                    "direct": "1",
+                    "time_based": "1",
+                    "ramp_time": "60s",
+                    "runtime": "60s",
+                    "group_reporting": "1"
+                  },
+                  "read": {
+                    "io_bytes": 2155720704,
+                    "io_kbytes": 2105196,
+                    "bw_bytes": 35917903,
+                    "bw": 35076,
+                    "iops": 8768.952648,
+                    "runtime": 60018,
+                    "total_ios": 526295,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 6278,
+                      "max": 46847002,
+                      "mean": 23801.613353,
+                      "stddev": 115379.128737,
+                      "N": 526299
+                    },
+                    "clat_ns": {
+                      "min": 943571,
+                      "max": 67665215,
+                      "mean": 14568797.504658,
+                      "stddev": 6834076.413276,
+                      "N": 526299,
+                      "percentile": {
+                        "1.000000": 3063808,
+                        "5.000000": 4554752,
+                        "10.000000": 5603328,
+                        "20.000000": 7766016,
+                        "30.000000": 9895936,
+                        "40.000000": 11993088,
+                        "50.000000": 14221312,
+                        "60.000000": 16318464,
+                        "70.000000": 18743296,
+                        "80.000000": 21102592,
+                        "90.000000": 23986176,
+                        "95.000000": 25821184,
+                        "99.000000": 29229056,
+                        "99.500000": 30801920,
+                        "99.900000": 34865152,
+                        "99.950000": 39059456,
+                        "99.990000": 50069504
+                      }
+                    },
+                    "lat_ns": {
+                      "min": 953389,
+                      "max": 67699448,
+                      "mean": 14592599.118011,
+                      "stddev": 6835604.2467,
+                      "N": 526299
+                    },
+                    "bw_min": 30130,
+                    "bw_max": 49160,
+                    "bw_agg": 100.0,
+                    "bw_mean": 35104.258333,
+                    "bw_dev": 705.493392,
+                    "bw_samples": 480,
+                    "iops_min": 7530,
+                    "iops_max": 12290,
+                    "iops_mean": 8775.658333,
+                    "iops_stddev": 176.337661,
+                    "iops_samples": 480
+                  },
+                  "write": {
+                    "io_bytes": 0,
+                    "io_kbytes": 0,
+                    "bw_bytes": 0,
+                    "bw": 0,
+                    "iops": 0.0,
+                    "runtime": 0,
+                    "total_ios": 0,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "clat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "bw_min": 0,
+                    "bw_max": 0,
+                    "bw_agg": 0.0,
+                    "bw_mean": 0.0,
+                    "bw_dev": 0.0,
+                    "bw_samples": 0,
+                    "iops_min": 0,
+                    "iops_max": 0,
+                    "iops_mean": 0.0,
+                    "iops_stddev": 0.0,
+                    "iops_samples": 0
+                  },
+                  "trim": {
+                    "io_bytes": 0,
+                    "io_kbytes": 0,
+                    "bw_bytes": 0,
+                    "bw": 0,
+                    "iops": 0.0,
+                    "runtime": 0,
+                    "total_ios": 0,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "clat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "bw_min": 0,
+                    "bw_max": 0,
+                    "bw_agg": 0.0,
+                    "bw_mean": 0.0,
+                    "bw_dev": 0.0,
+                    "bw_samples": 0,
+                    "iops_min": 0,
+                    "iops_max": 0,
+                    "iops_mean": 0.0,
+                    "iops_stddev": 0.0,
+                    "iops_samples": 0
+                  },
+                  "sync": {
+                    "total_ios": 0,
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    }
+                  },
+                  "job_runtime": 240066,
+                  "usr_cpu": 2.348521,
+                  "sys_cpu": 6.413653,
+                  "ctx": 516691,
+                  "majf": 0,
+                  "minf": 279,
+                  "iodepth_level": {
+                    "1": 0.0,
+                    "2": 0.1,
+                    "4": 0.1,
+                    "8": 0.1,
+                    "16": 0.1,
+                    "32": 99.977199,
+                    ">=64": 0.0
+                  },
+                  "iodepth_submit": {
+                    "0": 0.0,
+                    "4": 100.0,
+                    "8": 0.0,
+                    "16": 0.0,
+                    "32": 0.0,
+                    "64": 0.0,
+                    ">=64": 0.0
+                  },
+                  "iodepth_complete": {
+                    "0": 0.0,
+                    "4": 99.99924,
+                    "8": 0.0,
+                    "16": 0.0,
+                    "32": 0.1,
+                    "64": 0.0,
+                    ">=64": 0.0
+                  },
+                  "latency_ns": {
+                    "2": 0.0,
+                    "4": 0.0,
+                    "10": 0.0,
+                    "20": 0.0,
+                    "50": 0.0,
+                    "100": 0.0,
+                    "250": 0.0,
+                    "500": 0.0,
+                    "750": 0.0,
+                    "1000": 0.0
+                  },
+                  "latency_us": {
+                    "2": 0.0,
+                    "4": 0.0,
+                    "10": 0.0,
+                    "20": 0.0,
+                    "50": 0.0,
+                    "100": 0.0,
+                    "250": 0.0,
+                    "500": 0.0,
+                    "750": 0.0,
+                    "1000": 0.01
+                  },
+                  "latency_ms": {
+                    "2": 0.142506,
+                    "4": 2.734968,
+                    "10": 27.522017,
+                    "20": 44.969836,
+                    "50": 24.620603,
+                    "100": 0.01045,
+                    "250": 0.0,
+                    "500": 0.0,
+                    "750": 0.0,
+                    "1000": 0.0,
+                    "2000": 0.0,
+                    ">=2000": 0.0
+                  },
+                  "latency_depth": 32,
+                  "latency_target": 0,
+                  "latency_target_ns": 0,
+                  "latency_percentile": 100.0,
+                  "latency_window": 0,
+                  "latency_window_us": 0
+                }
+              ],
+              "disk_util": [
+                {
+                  "name": "sde",
+                  "read_ios": 526157,
+                  "write_ios": 4,
+                  "read_sectors": 4209360,
+                  "write_sectors": 40,
+                  "read_merges": 13,
+                  "write_merges": 1,
+                  "read_ticks": 7655535,
+                  "write_ticks": 271,
+                  "in_queue": 7655807,
+                  "util": 99.901763
+                }
+              ]
+            },
+            "Stderr": ""
+          },
+          {
+            "Cmd": "cat /temp/test_device-write-iops.json",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": {
+              "fio version": "fio-3.42",
+              "timestamp": 1798661850,
+              "timestamp_ms": 1798661850183,
+              "time": "Wed Dec 30 20:17:30 2026",
+              "global options": {
+                "filename": "/volume/hvperf-20261230201040.perf",
+                "size": "30G"
+              },
+              "jobs": [
+                {
+                  "jobname": "rand-write-iops",
+                  "groupid": 0,
+                  "job_start": 1798661789932,
+                  "error": 0,
+                  "eta": 0,
+                  "elapsed": 122,
+                  "job options": {
+                    "rw": "randwrite",
+                    "bs": "4K",
+                    "iodepth": "32",
+                    "numjobs": "4",
+                    "norandommap": "1",
+                    "stonewall": "1",
+                    "randrepeat": "0",
+                    "verify": "0",
+                    "ioengine": "libaio",
+                    "direct": "1",
+                    "time_based": "1",
+                    "ramp_time": "60s",
+                    "runtime": "60s",
+                    "group_reporting": "1"
+                  },
+                  "read": {
+                    "io_bytes": 0,
+                    "io_kbytes": 0,
+                    "bw_bytes": 0,
+                    "bw": 0,
+                    "iops": 0.0,
+                    "runtime": 0,
+                    "total_ios": 0,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "clat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "bw_min": 0,
+                    "bw_max": 0,
+                    "bw_agg": 0.0,
+                    "bw_mean": 0.0,
+                    "bw_dev": 0.0,
+                    "bw_samples": 0,
+                    "iops_min": 0,
+                    "iops_max": 0,
+                    "iops_mean": 0.0,
+                    "iops_stddev": 0.0,
+                    "iops_samples": 0
+                  },
+                  "write": {
+                    "io_bytes": 2464595968,
+                    "io_kbytes": 2406832,
+                    "bw_bytes": 41068385,
+                    "bw": 40105,
+                    "iops": 10024.395121,
+                    "runtime": 60012,
+                    "total_ios": 601584,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 5429,
+                      "max": 35191313,
+                      "mean": 25967.071626,
+                      "stddev": 115911.531108,
+                      "N": 601584
+                    },
+                    "clat_ns": {
+                      "min": 689343,
+                      "max": 53970047,
+                      "mean": 12737577.538688,
+                      "stddev": 5849357.248536,
+                      "N": 601708,
+                      "percentile": {
+                        "1.000000": 2965504,
+                        "5.000000": 4046848,
+                        "10.000000": 5013504,
+                        "20.000000": 6848512,
+                        "30.000000": 8716288,
+                        "40.000000": 10551296,
+                        "50.000000": 12517376,
+                        "60.000000": 14352384,
+                        "70.000000": 16318464,
+                        "80.000000": 18481152,
+                        "90.000000": 20840448,
+                        "95.000000": 22413312,
+                        "99.000000": 25034752,
+                        "99.500000": 26345472,
+                        "99.900000": 30539776,
+                        "99.950000": 33161216,
+                        "99.990000": 39059456
+                      }
+                    },
+                    "lat_ns": {
+                      "min": 806887,
+                      "max": 55234068,
+                      "mean": 12763544.2092,
+                      "stddev": 5849550.559866,
+                      "N": 601708
+                    },
+                    "bw_min": 35001,
+                    "bw_max": 55156,
+                    "bw_agg": 100.0,
+                    "bw_mean": 40137.6,
+                    "bw_dev": 713.888207,
+                    "bw_samples": 480,
+                    "iops_min": 8750,
+                    "iops_max": 13786,
+                    "iops_mean": 10033.6,
+                    "iops_stddev": 178.49427,
+                    "iops_samples": 480
+                  },
+                  "trim": {
+                    "io_bytes": 0,
+                    "io_kbytes": 0,
+                    "bw_bytes": 0,
+                    "bw": 0,
+                    "iops": 0.0,
+                    "runtime": 0,
+                    "total_ios": 0,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "clat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "bw_min": 0,
+                    "bw_max": 0,
+                    "bw_agg": 0.0,
+                    "bw_mean": 0.0,
+                    "bw_dev": 0.0,
+                    "bw_samples": 0,
+                    "iops_min": 0,
+                    "iops_max": 0,
+                    "iops_mean": 0.0,
+                    "iops_stddev": 0.0,
+                    "iops_samples": 0
+                  },
+                  "sync": {
+                    "total_ios": 0,
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    }
+                  },
+                  "job_runtime": 240044,
+                  "usr_cpu": 2.751579,
+                  "sys_cpu": 7.647765,
+                  "ctx": 548285,
+                  "majf": 0,
+                  "minf": 146,
+                  "iodepth_level": {
+                    "1": 0.0,
+                    "2": 0.0,
+                    "4": 0.0,
+                    "8": 0.0,
+                    "16": 0.0,
+                    "32": 100.0,
+                    ">=64": 0.0
+                  },
+                  "iodepth_submit": {
+                    "0": 0.0,
+                    "4": 100.0,
+                    "8": 0.0,
+                    "16": 0.0,
+                    "32": 0.0,
+                    "64": 0.0,
+                    ">=64": 0.0
+                  },
+                  "iodepth_complete": {
+                    "0": 0.0,
+                    "4": 99.999335,
+                    "8": 0.0,
+                    "16": 0.0,
+                    "32": 0.1,
+                    "64": 0.0,
+                    ">=64": 0.0
+                  },
+                  "latency_ns": {
+                    "2": 0.0,
+                    "4": 0.0,
+                    "10": 0.0,
+                    "20": 0.0,
+                    "50": 0.0,
+                    "100": 0.0,
+                    "250": 0.0,
+                    "500": 0.0,
+                    "750": 0.0,
+                    "1000": 0.0
+                  },
+                  "latency_us": {
+                    "2": 0.0,
+                    "4": 0.0,
+                    "10": 0.0,
+                    "20": 0.0,
+                    "50": 0.0,
+                    "100": 0.0,
+                    "250": 0.0,
+                    "500": 0.0,
+                    "750": 0.01,
+                    "1000": 0.01
+                  },
+                  "latency_ms": {
+                    "2": 0.099903,
+                    "4": 4.59487,
+                    "10": 32.078646,
+                    "20": 50.38116,
+                    "50": 12.862377,
+                    "100": 0.01,
+                    "250": 0.0,
+                    "500": 0.0,
+                    "750": 0.0,
+                    "1000": 0.0,
+                    "2000": 0.0,
+                    ">=2000": 0.0
+                  },
+                  "latency_depth": 32,
+                  "latency_target": 0,
+                  "latency_target_ns": 0,
+                  "latency_percentile": 100.0,
+                  "latency_window": 0,
+                  "latency_window_us": 0
+                }
+              ],
+              "disk_util": [
+                {
+                  "name": "sde",
+                  "read_ios": 0,
+                  "write_ios": 1229419,
+                  "read_sectors": 0,
+                  "write_sectors": 9835792,
+                  "read_merges": 0,
+                  "write_merges": 55,
+                  "read_ticks": 0,
+                  "write_ticks": 15232545,
+                  "in_queue": 15232545,
+                  "util": 99.991728
+                }
+              ]
+            },
+            "Stderr": ""
+          },
+          {
+            "Cmd": "cat /temp/test_device-read-bandwidth.json",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": {
+              "fio version": "fio-3.42",
+              "timestamp": 1798662109,
+              "timestamp_ms": 1798662109255,
+              "time": "Wed Dec 30 20:21:49 2026",
+              "global options": {
+                "filename": "/volume/hvperf-20261230201040.perf",
+                "size": "30G"
+              },
+              "jobs": [
+                {
+                  "jobname": "seq-read-bandwidth",
+                  "groupid": 0,
+                  "job_start": 1798662049005,
+                  "error": 0,
+                  "eta": 0,
+                  "elapsed": 61,
+                  "job options": {
+                    "rw": "read",
+                    "bs": "128K",
+                    "iodepth": "16",
+                    "numjobs": "4",
+                    "stonewall": "1",
+                    "randrepeat": "0",
+                    "verify": "0",
+                    "ioengine": "libaio",
+                    "direct": "1",
+                    "time_based": "1",
+                    "ramp_time": "60s",
+                    "runtime": "60s",
+                    "group_reporting": "1"
+                  },
+                  "read": {
+                    "io_bytes": 25594167296,
+                    "io_kbytes": 24994304,
+                    "bw_bytes": 426334970,
+                    "bw": 416342,
+                    "iops": 3252.611064,
+                    "runtime": 60033,
+                    "total_ios": 195264,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 8672,
+                      "max": 240901264,
+                      "mean": 43461.143941,
+                      "stddev": 810365.188038,
+                      "N": 195268
+                    },
+                    "clat_ns": {
+                      "min": 1218432,
+                      "max": 1041689379,
+                      "mean": 19625898.464357,
+                      "stddev": 53689903.924086,
+                      "N": 195268,
+                      "percentile": {
+                        "1.000000": 2211840,
+                        "5.000000": 2605056,
+                        "10.000000": 2834432,
+                        "20.000000": 3096576,
+                        "30.000000": 3325952,
+                        "40.000000": 3555328,
+                        "50.000000": 3817472,
+                        "60.000000": 4112384,
+                        "70.000000": 4620288,
+                        "80.000000": 6586368,
+                        "90.000000": 88604672,
+                        "95.000000": 117964800,
+                        "99.000000": 227540992,
+                        "99.500000": 316669952,
+                        "99.900000": 633339904,
+                        "99.950000": 826277888,
+                        "99.990000": 926941184
+                      }
+                    },
+                    "lat_ns": {
+                      "min": 1260229,
+                      "max": 1041704430,
+                      "mean": 19669359.608297,
+                      "stddev": 53694490.273068,
+                      "N": 195268
+                    },
+                    "bw_min": 9739,
+                    "bw_max": 1003039,
+                    "bw_agg": 100.0,
+                    "bw_mean": 420470.036747,
+                    "bw_dev": 80540.803302,
+                    "bw_samples": 475,
+                    "iops_min": 76,
+                    "iops_max": 7836,
+                    "iops_mean": 3284.387908,
+                    "iops_stddev": 629.20381,
+                    "iops_samples": 475
+                  },
+                  "write": {
+                    "io_bytes": 0,
+                    "io_kbytes": 0,
+                    "bw_bytes": 0,
+                    "bw": 0,
+                    "iops": 0.0,
+                    "runtime": 0,
+                    "total_ios": 0,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "clat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "bw_min": 0,
+                    "bw_max": 0,
+                    "bw_agg": 0.0,
+                    "bw_mean": 0.0,
+                    "bw_dev": 0.0,
+                    "bw_samples": 0,
+                    "iops_min": 0,
+                    "iops_max": 0,
+                    "iops_mean": 0.0,
+                    "iops_stddev": 0.0,
+                    "iops_samples": 0
+                  },
+                  "trim": {
+                    "io_bytes": 0,
+                    "io_kbytes": 0,
+                    "bw_bytes": 0,
+                    "bw": 0,
+                    "iops": 0.0,
+                    "runtime": 0,
+                    "total_ios": 0,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "clat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "bw_min": 0,
+                    "bw_max": 0,
+                    "bw_agg": 0.0,
+                    "bw_mean": 0.0,
+                    "bw_dev": 0.0,
+                    "bw_samples": 0,
+                    "iops_min": 0,
+                    "iops_max": 0,
+                    "iops_mean": 0.0,
+                    "iops_stddev": 0.0,
+                    "iops_samples": 0
+                  },
+                  "sync": {
+                    "total_ios": 0,
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    }
+                  },
+                  "job_runtime": 240094,
+                  "usr_cpu": 0.76595,
+                  "sys_cpu": 3.717711,
+                  "ctx": 173948,
+                  "majf": 0,
+                  "minf": 2065,
+                  "iodepth_level": {
+                    "1": 0.0,
+                    "2": 0.1,
+                    "4": 0.1,
+                    "8": 0.1,
+                    "16": 99.971321,
+                    "32": 0.0,
+                    ">=64": 0.0
+                  },
+                  "iodepth_submit": {
+                    "0": 0.0,
+                    "4": 100.0,
+                    "8": 0.0,
+                    "16": 0.0,
+                    "32": 0.0,
+                    "64": 0.0,
+                    ">=64": 0.0
+                  },
+                  "iodepth_complete": {
+                    "0": 0.0,
+                    "4": 99.997951,
+                    "8": 0.0,
+                    "16": 0.1,
+                    "32": 0.0,
+                    "64": 0.0,
+                    ">=64": 0.0
+                  },
+                  "latency_ns": {
+                    "2": 0.0,
+                    "4": 0.0,
+                    "10": 0.0,
+                    "20": 0.0,
+                    "50": 0.0,
+                    "100": 0.0,
+                    "250": 0.0,
+                    "500": 0.0,
+                    "750": 0.0,
+                    "1000": 0.0
+                  },
+                  "latency_us": {
+                    "2": 0.0,
+                    "4": 0.0,
+                    "10": 0.0,
+                    "20": 0.0,
+                    "50": 0.0,
+                    "100": 0.0,
+                    "250": 0.0,
+                    "500": 0.0,
+                    "750": 0.0,
+                    "1000": 0.0
+                  },
+                  "latency_ms": {
+                    "2": 0.362074,
+                    "4": 56.5076,
+                    "10": 26.739696,
+                    "20": 4.950221,
+                    "50": 0.362586,
+                    "100": 2.449504,
+                    "250": 7.883686,
+                    "500": 0.541831,
+                    "750": 0.153126,
+                    "1000": 0.048652,
+                    "2000": 0.01,
+                    ">=2000": 0.0
+                  },
+                  "latency_depth": 16,
+                  "latency_target": 0,
+                  "latency_target_ns": 0,
+                  "latency_percentile": 100.0,
+                  "latency_window": 0,
+                  "latency_window_us": 0
+                }
+              ],
+              "disk_util": [
+                {
+                  "name": "sde",
+                  "read_ios": 174337,
+                  "write_ios": 4,
+                  "read_sectors": 49971200,
+                  "write_sectors": 40,
+                  "read_merges": 20920,
+                  "write_merges": 1,
+                  "read_ticks": 1337690,
+                  "write_ticks": 274,
+                  "in_queue": 1337965,
+                  "util": 99.906755
+                }
+              ]
+            },
+            "Stderr": ""
+          },
+          {
+            "Cmd": "cat /temp/test_device-write-bandwidth.json",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": {
+              "fio version": "fio-3.42",
+              "timestamp": 1798662230,
+              "timestamp_ms": 1798662230906,
+              "time": "Wed Dec 30 20:23:50 2026",
+              "global options": {
+                "filename": "/volume/hvperf-20261230201040.perf",
+                "size": "30G"
+              },
+              "jobs": [
+                {
+                  "jobname": "seq-write-bandwidth",
+                  "groupid": 0,
+                  "job_start": 1798662170639,
+                  "error": 0,
+                  "eta": 0,
+                  "elapsed": 122,
+                  "job options": {
+                    "rw": "write",
+                    "bs": "128K",
+                    "iodepth": "16",
+                    "numjobs": "4",
+                    "stonewall": "1",
+                    "randrepeat": "0",
+                    "verify": "0",
+                    "ioengine": "libaio",
+                    "direct": "1",
+                    "time_based": "1",
+                    "ramp_time": "60s",
+                    "runtime": "60s",
+                    "group_reporting": "1"
+                  },
+                  "read": {
+                    "io_bytes": 0,
+                    "io_kbytes": 0,
+                    "bw_bytes": 0,
+                    "bw": 0,
+                    "iops": 0.0,
+                    "runtime": 0,
+                    "total_ios": 0,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "clat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "bw_min": 0,
+                    "bw_max": 0,
+                    "bw_agg": 0.0,
+                    "bw_mean": 0.0,
+                    "bw_dev": 0.0,
+                    "bw_samples": 0,
+                    "iops_min": 0,
+                    "iops_max": 0,
+                    "iops_mean": 0.0,
+                    "iops_stddev": 0.0,
+                    "iops_samples": 0
+                  },
+                  "write": {
+                    "io_bytes": 11901468672,
+                    "io_kbytes": 11622528,
+                    "bw_bytes": 198179449,
+                    "bw": 193534,
+                    "iops": 1510.990109,
+                    "runtime": 60054,
+                    "total_ios": 90741,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 10267,
+                      "max": 375166106,
+                      "mean": 101655.886821,
+                      "stddev": 3881277.543351,
+                      "N": 90741
+                    },
+                    "clat_ns": {
+                      "min": 1902545,
+                      "max": 441126667,
+                      "mean": 42235718.194976,
+                      "stddev": 20281735.399888,
+                      "N": 90801,
+                      "percentile": {
+                        "1.000000": 10420224,
+                        "5.000000": 21626880,
+                        "10.000000": 24510464,
+                        "20.000000": 28966912,
+                        "30.000000": 33816576,
+                        "40.000000": 38535168,
+                        "50.000000": 42729472,
+                        "60.000000": 45350912,
+                        "70.000000": 47972352,
+                        "80.000000": 51118080,
+                        "90.000000": 57409536,
+                        "95.000000": 63700992,
+                        "99.000000": 82313216,
+                        "99.500000": 93847552,
+                        "99.900000": 367001600,
+                        "99.950000": 383778816,
+                        "99.990000": 421527552
+                      }
+                    },
+                    "lat_ns": {
+                      "min": 1965584,
+                      "max": 441155406,
+                      "mean": 42337332.43972,
+                      "stddev": 20673067.469004,
+                      "N": 90801
+                    },
+                    "bw_min": 61475,
+                    "bw_max": 428158,
+                    "bw_agg": 100.0,
+                    "bw_mean": 193730.475,
+                    "bw_dev": 10223.344364,
+                    "bw_samples": 480,
+                    "iops_min": 480,
+                    "iops_max": 3344,
+                    "iops_mean": 1512.858333,
+                    "iops_stddev": 79.845286,
+                    "iops_samples": 480
+                  },
+                  "trim": {
+                    "io_bytes": 0,
+                    "io_kbytes": 0,
+                    "bw_bytes": 0,
+                    "bw": 0,
+                    "iops": 0.0,
+                    "runtime": 0,
+                    "total_ios": 0,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "clat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "bw_min": 0,
+                    "bw_max": 0,
+                    "bw_agg": 0.0,
+                    "bw_mean": 0.0,
+                    "bw_dev": 0.0,
+                    "bw_samples": 0,
+                    "iops_min": 0,
+                    "iops_max": 0,
+                    "iops_mean": 0.0,
+                    "iops_stddev": 0.0,
+                    "iops_samples": 0
+                  },
+                  "sync": {
+                    "total_ios": 0,
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    }
+                  },
+                  "job_runtime": 240173,
+                  "usr_cpu": 0.722812,
+                  "sys_cpu": 1.469358,
+                  "ctx": 51926,
+                  "majf": 0,
+                  "minf": 257,
+                  "iodepth_level": {
+                    "1": 0.0,
+                    "2": 0.0,
+                    "4": 0.0,
+                    "8": 0.0,
+                    "16": 100.0,
+                    "32": 0.0,
+                    ">=64": 0.0
+                  },
+                  "iodepth_submit": {
+                    "0": 0.0,
+                    "4": 100.0,
+                    "8": 0.0,
+                    "16": 0.0,
+                    "32": 0.0,
+                    "64": 0.0,
+                    ">=64": 0.0
+                  },
+                  "iodepth_complete": {
+                    "0": 0.0,
+                    "4": 99.995592,
+                    "8": 0.0,
+                    "16": 0.1,
+                    "32": 0.0,
+                    "64": 0.0,
+                    ">=64": 0.0
+                  },
+                  "latency_ns": {
+                    "2": 0.0,
+                    "4": 0.0,
+                    "10": 0.0,
+                    "20": 0.0,
+                    "50": 0.0,
+                    "100": 0.0,
+                    "250": 0.0,
+                    "500": 0.0,
+                    "750": 0.0,
+                    "1000": 0.0
+                  },
+                  "latency_us": {
+                    "2": 0.0,
+                    "4": 0.0,
+                    "10": 0.0,
+                    "20": 0.0,
+                    "50": 0.0,
+                    "100": 0.0,
+                    "250": 0.0,
+                    "500": 0.0,
+                    "750": 0.0,
+                    "1000": 0.0
+                  },
+                  "latency_ms": {
+                    "2": 0.01,
+                    "4": 0.06502,
+                    "10": 0.872814,
+                    "20": 2.40685,
+                    "50": 73.274485,
+                    "100": 23.076669,
+                    "250": 0.16751,
+                    "500": 0.201673,
+                    "750": 0.0,
+                    "1000": 0.0,
+                    "2000": 0.0,
+                    ">=2000": 0.0
+                  },
+                  "latency_depth": 16,
+                  "latency_target": 0,
+                  "latency_target_ns": 0,
+                  "latency_percentile": 100.0,
+                  "latency_window": 0,
+                  "latency_window_us": 0
+                }
+              ],
+              "disk_util": [
+                {
+                  "name": "sde",
+                  "read_ios": 0,
+                  "write_ios": 104621,
+                  "read_sectors": 0,
+                  "write_sectors": 46232896,
+                  "read_merges": 0,
+                  "write_merges": 76129,
+                  "read_ticks": 0,
+                  "write_ticks": 3869087,
+                  "in_queue": 3869087,
+                  "util": 99.964427
+                }
+              ]
+            },
+            "Stderr": ""
+          },
+          {
+            "Cmd": "cat /temp/test_device-read-latency.json",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": {
+              "fio version": "fio-3.42",
+              "timestamp": 1798662485,
+              "timestamp_ms": 1798662485734,
+              "time": "Wed Dec 30 20:28:05 2026",
+              "global options": {
+                "filename": "/volume/hvperf-20261230201040.perf",
+                "size": "30G"
+              },
+              "jobs": [
+                {
+                  "jobname": "rand-read-lat",
+                  "groupid": 0,
+                  "job_start": 1798662425484,
+                  "error": 0,
+                  "eta": 0,
+                  "elapsed": 61,
+                  "job options": {
+                    "rw": "randread",
+                    "bs": "4K",
+                    "iodepth": "1",
+                    "numjobs": "1",
+                    "stonewall": "1",
+                    "randrepeat": "0",
+                    "verify": "0",
+                    "ioengine": "libaio",
+                    "direct": "1",
+                    "time_based": "1",
+                    "ramp_time": "60s",
+                    "runtime": "60s",
+                    "group_reporting": "1"
+                  },
+                  "read": {
+                    "io_bytes": 247365632,
+                    "io_kbytes": 241568,
+                    "bw_bytes": 4122623,
+                    "bw": 4025,
+                    "iops": 1006.483117,
+                    "runtime": 60002,
+                    "total_ios": 60391,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 11155,
+                      "max": 761835,
+                      "mean": 39490.711949,
+                      "stddev": 11410.652392,
+                      "N": 60392
+                    },
+                    "clat_ns": {
+                      "min": 428277,
+                      "max": 5494887,
+                      "mean": 947624.131245,
+                      "stddev": 143036.928694,
+                      "N": 60391,
+                      "percentile": {
+                        "1.000000": 667648,
+                        "5.000000": 749568,
+                        "10.000000": 798720,
+                        "20.000000": 847872,
+                        "30.000000": 888832,
+                        "40.000000": 921600,
+                        "50.000000": 946176,
+                        "60.000000": 970752,
+                        "70.000000": 1003520,
+                        "80.000000": 1036288,
+                        "90.000000": 1073152,
+                        "95.000000": 1122304,
+                        "99.000000": 1335296,
+                        "99.500000": 1499136,
+                        "99.900000": 2277376,
+                        "99.950000": 2539520,
+                        "99.990000": 3260416
+                      }
+                    },
+                    "lat_ns": {
+                      "min": 502186,
+                      "max": 5531189,
+                      "mean": 987113.109669,
+                      "stddev": 144830.258114,
+                      "N": 60391
+                    },
+                    "bw_min": 3559,
+                    "bw_max": 4736,
+                    "bw_agg": 100.0,
+                    "bw_mean": 4029.016667,
+                    "bw_dev": 212.368159,
+                    "bw_samples": 120,
+                    "iops_min": 889,
+                    "iops_max": 1184,
+                    "iops_mean": 1007.091667,
+                    "iops_stddev": 53.194268,
+                    "iops_samples": 120
+                  },
+                  "write": {
+                    "io_bytes": 0,
+                    "io_kbytes": 0,
+                    "bw_bytes": 0,
+                    "bw": 0,
+                    "iops": 0.0,
+                    "runtime": 0,
+                    "total_ios": 0,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "clat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "bw_min": 0,
+                    "bw_max": 0,
+                    "bw_agg": 0.0,
+                    "bw_mean": 0.0,
+                    "bw_dev": 0.0,
+                    "bw_samples": 0,
+                    "iops_min": 0,
+                    "iops_max": 0,
+                    "iops_mean": 0.0,
+                    "iops_stddev": 0.0,
+                    "iops_samples": 0
+                  },
+                  "trim": {
+                    "io_bytes": 0,
+                    "io_kbytes": 0,
+                    "bw_bytes": 0,
+                    "bw": 0,
+                    "iops": 0.0,
+                    "runtime": 0,
+                    "total_ios": 0,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "clat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "bw_min": 0,
+                    "bw_max": 0,
+                    "bw_agg": 0.0,
+                    "bw_mean": 0.0,
+                    "bw_dev": 0.0,
+                    "bw_samples": 0,
+                    "iops_min": 0,
+                    "iops_max": 0,
+                    "iops_mean": 0.0,
+                    "iops_stddev": 0.0,
+                    "iops_samples": 0
+                  },
+                  "sync": {
+                    "total_ios": 0,
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    }
+                  },
+                  "job_runtime": 60001,
+                  "usr_cpu": 1.753304,
+                  "sys_cpu": 4.943251,
+                  "ctx": 60406,
+                  "majf": 0,
+                  "minf": 292,
+                  "iodepth_level": {
+                    "1": 100.0,
+                    "2": 0.0,
+                    "4": 0.0,
+                    "8": 0.0,
+                    "16": 0.0,
+                    "32": 0.0,
+                    ">=64": 0.0
+                  },
+                  "iodepth_submit": {
+                    "0": 0.0,
+                    "4": 100.0,
+                    "8": 0.0,
+                    "16": 0.0,
+                    "32": 0.0,
+                    "64": 0.0,
+                    ">=64": 0.0
+                  },
+                  "iodepth_complete": {
+                    "0": 0.0,
+                    "4": 100.0,
+                    "8": 0.0,
+                    "16": 0.0,
+                    "32": 0.0,
+                    "64": 0.0,
+                    ">=64": 0.0
+                  },
+                  "latency_ns": {
+                    "2": 0.0,
+                    "4": 0.0,
+                    "10": 0.0,
+                    "20": 0.0,
+                    "50": 0.0,
+                    "100": 0.0,
+                    "250": 0.0,
+                    "500": 0.0,
+                    "750": 0.0,
+                    "1000": 0.0
+                  },
+                  "latency_us": {
+                    "2": 0.0,
+                    "4": 0.0,
+                    "10": 0.0,
+                    "20": 0.0,
+                    "50": 0.0,
+                    "100": 0.0,
+                    "250": 0.0,
+                    "500": 0.01,
+                    "750": 4.777202,
+                    "1000": 64.791111
+                  },
+                  "latency_ms": {
+                    "2": 30.14522,
+                    "4": 0.271564,
+                    "10": 0.01,
+                    "20": 0.0,
+                    "50": 0.0,
+                    "100": 0.0,
+                    "250": 0.0,
+                    "500": 0.0,
+                    "750": 0.0,
+                    "1000": 0.0,
+                    "2000": 0.0,
+                    ">=2000": 0.0
+                  },
+                  "latency_depth": 1,
+                  "latency_target": 0,
+                  "latency_target_ns": 0,
+                  "latency_percentile": 100.0,
+                  "latency_window": 0,
+                  "latency_window_us": 0
+                }
+              ],
+              "disk_util": [
+                {
+                  "name": "sde",
+                  "read_ios": 60390,
+                  "write_ios": 4,
+                  "read_sectors": 483120,
+                  "write_sectors": 40,
+                  "read_merges": 0,
+                  "write_merges": 1,
+                  "read_ticks": 56762,
+                  "write_ticks": 164,
+                  "in_queue": 56927,
+                  "util": 93.852507
+                }
+              ]
+            },
+            "Stderr": ""
+          },
+          {
+            "Cmd": "cat /temp/test_device-write-latency.json",
+            "Err": "",
+            "Node": "fixture-node",
+            "Stdout": {
+              "fio version": "fio-3.42",
+              "timestamp": 1798662607,
+              "timestamp_ms": 1798662607377,
+              "time": "Wed Dec 30 20:30:07 2026",
+              "global options": {
+                "filename": "/volume/hvperf-20261230201040.perf",
+                "size": "30G"
+              },
+              "jobs": [
+                {
+                  "jobname": "rand-write-lat",
+                  "groupid": 0,
+                  "job_start": 1798662547126,
+                  "error": 0,
+                  "eta": 0,
+                  "elapsed": 122,
+                  "job options": {
+                    "rw": "randwrite",
+                    "bs": "4K",
+                    "iodepth": "1",
+                    "numjobs": "1",
+                    "stonewall": "1",
+                    "randrepeat": "0",
+                    "verify": "0",
+                    "ioengine": "libaio",
+                    "direct": "1",
+                    "time_based": "1",
+                    "ramp_time": "60s",
+                    "runtime": "60s",
+                    "group_reporting": "1"
+                  },
+                  "read": {
+                    "io_bytes": 0,
+                    "io_kbytes": 0,
+                    "bw_bytes": 0,
+                    "bw": 0,
+                    "iops": 0.0,
+                    "runtime": 0,
+                    "total_ios": 0,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "clat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "bw_min": 0,
+                    "bw_max": 0,
+                    "bw_agg": 0.0,
+                    "bw_mean": 0.0,
+                    "bw_dev": 0.0,
+                    "bw_samples": 0,
+                    "iops_min": 0,
+                    "iops_max": 0,
+                    "iops_mean": 0.0,
+                    "iops_stddev": 0.0,
+                    "iops_samples": 0
+                  },
+                  "write": {
+                    "io_bytes": 290082816,
+                    "io_kbytes": 283284,
+                    "bw_bytes": 4834633,
+                    "bw": 4721,
+                    "iops": 1180.330328,
+                    "runtime": 60001,
+                    "total_ios": 70821,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 11714,
+                      "max": 4480390,
+                      "mean": 42179.689499,
+                      "stddev": 49090.774023,
+                      "N": 70821
+                    },
+                    "clat_ns": {
+                      "min": 394429,
+                      "max": 8554195,
+                      "mean": 798825.918301,
+                      "stddev": 151585.578315,
+                      "N": 70821,
+                      "percentile": {
+                        "1.000000": 505856,
+                        "5.000000": 585728,
+                        "10.000000": 634880,
+                        "20.000000": 692224,
+                        "30.000000": 733184,
+                        "40.000000": 765952,
+                        "50.000000": 798720,
+                        "60.000000": 831488,
+                        "70.000000": 864256,
+                        "80.000000": 897024,
+                        "90.000000": 954368,
+                        "95.000000": 995328,
+                        "99.000000": 1155072,
+                        "99.500000": 1286144,
+                        "99.900000": 2072576,
+                        "99.950000": 2277376,
+                        "99.990000": 3719168
+                      }
+                    },
+                    "lat_ns": {
+                      "min": 427380,
+                      "max": 8598653,
+                      "mean": 841005.6078,
+                      "stddev": 163320.864238,
+                      "N": 70821
+                    },
+                    "bw_min": 3992,
+                    "bw_max": 5819,
+                    "bw_agg": 100.0,
+                    "bw_mean": 4724.55,
+                    "bw_dev": 437.908913,
+                    "bw_samples": 120,
+                    "iops_min": 998,
+                    "iops_max": 1454,
+                    "iops_mean": 1181.066667,
+                    "iops_stddev": 109.373136,
+                    "iops_samples": 120
+                  },
+                  "trim": {
+                    "io_bytes": 0,
+                    "io_kbytes": 0,
+                    "bw_bytes": 0,
+                    "bw": 0,
+                    "iops": 0.0,
+                    "runtime": 0,
+                    "total_ios": 0,
+                    "short_ios": 0,
+                    "drop_ios": 0,
+                    "slat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "clat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    },
+                    "bw_min": 0,
+                    "bw_max": 0,
+                    "bw_agg": 0.0,
+                    "bw_mean": 0.0,
+                    "bw_dev": 0.0,
+                    "bw_samples": 0,
+                    "iops_min": 0,
+                    "iops_max": 0,
+                    "iops_mean": 0.0,
+                    "iops_stddev": 0.0,
+                    "iops_samples": 0
+                  },
+                  "sync": {
+                    "total_ios": 0,
+                    "lat_ns": {
+                      "min": 0,
+                      "max": 0,
+                      "mean": 0.0,
+                      "stddev": 0.0,
+                      "N": 0
+                    }
+                  },
+                  "job_runtime": 60000,
+                  "usr_cpu": 1.94,
+                  "sys_cpu": 5.675,
+                  "ctx": 70847,
+                  "majf": 0,
+                  "minf": 37,
+                  "iodepth_level": {
+                    "1": 100.0,
+                    "2": 0.0,
+                    "4": 0.0,
+                    "8": 0.0,
+                    "16": 0.0,
+                    "32": 0.0,
+                    ">=64": 0.0
+                  },
+                  "iodepth_submit": {
+                    "0": 0.0,
+                    "4": 100.0,
+                    "8": 0.0,
+                    "16": 0.0,
+                    "32": 0.0,
+                    "64": 0.0,
+                    ">=64": 0.0
+                  },
+                  "iodepth_complete": {
+                    "0": 0.0,
+                    "4": 100.0,
+                    "8": 0.0,
+                    "16": 0.0,
+                    "32": 0.0,
+                    "64": 0.0,
+                    ">=64": 0.0
+                  },
+                  "latency_ns": {
+                    "2": 0.0,
+                    "4": 0.0,
+                    "10": 0.0,
+                    "20": 0.0,
+                    "50": 0.0,
+                    "100": 0.0,
+                    "250": 0.0,
+                    "500": 0.0,
+                    "750": 0.0,
+                    "1000": 0.0
+                  },
+                  "latency_us": {
+                    "2": 0.0,
+                    "4": 0.0,
+                    "10": 0.0,
+                    "20": 0.0,
+                    "50": 0.0,
+                    "100": 0.0,
+                    "250": 0.0,
+                    "500": 0.827438,
+                    "750": 34.729812,
+                    "1000": 60.15165
+                  },
+                  "latency_ms": {
+                    "2": 4.169667,
+                    "4": 0.112961,
+                    "10": 0.01,
+                    "20": 0.0,
+                    "50": 0.0,
+                    "100": 0.0,
+                    "250": 0.0,
+                    "500": 0.0,
+                    "750": 0.0,
+                    "1000": 0.0,
+                    "2000": 0.0,
+                    ">=2000": 0.0
+                  },
+                  "latency_depth": 1,
+                  "latency_target": 0,
+                  "latency_target_ns": 0,
+                  "latency_percentile": 100.0,
+                  "latency_window": 0,
+                  "latency_window_us": 0
+                }
+              ],
+              "disk_util": [
+                {
+                  "name": "sde",
+                  "read_ios": 0,
+                  "write_ios": 137986,
+                  "read_sectors": 0,
+                  "write_sectors": 1104080,
+                  "read_merges": 0,
+                  "write_merges": 24,
+                  "read_ticks": 0,
+                  "write_ticks": 110545,
+                  "in_queue": 110545,
+                  "util": 90.475009
+                }
+              ]
+            },
+            "Stderr": ""
+          }
+        ],
+        "CaseName": "kbench pod pvc",
+        "DateTimeStart": "2026-12-30T20:10:40.705740221Z",
+        "DateTimeEnd": "2026-12-30T20:30:10.596773514Z",
+        "Err": "",
+        "State": "PASS",
+        "Verbose": false
+      },
+      {
+        "MetricResults": [
+          {
+            "Err": "",
+            "Query": "min(min_over_time(longhorn_volume_robustness{namespace='longhorn-system', pvc='storage-kbench-20261230201040-2sp6v', pvc_namespace='harvester-perf-system', state='healthy'}[1166s]))",
+            "Samples": [
+              {
+                "metric": {},
+                "value": [
+                  1798662610.602,
+                  "0"
+                ]
+              }
+            ],
+            "Warnings": null
+          },
+          {
+            "Err": "",
+            "Query": "min(min_over_time(longhorn_volume_state{namespace='longhorn-system', pvc='storage-kbench-20261230201040-2sp6v', pvc_namespace='harvester-perf-system', state='attached'}[1166s]))",
+            "Samples": [
+              {
+                "metric": {},
+                "value": [
+                  1798662610.616,
+                  "1"
+                ]
+              }
+            ],
+            "Warnings": null
+          },
+          {
+            "Err": "",
+            "Query": "sum(avg_over_time(longhorn_instance_manager_cpu_usage_millicpu{namespace='longhorn-system'}[1166s])) by (node)",
+            "Samples": [
+              {
+                "metric": {
+                  "node": "hp-43-tink-system"
+                },
+                "value": [
+                  1798662610.623,
+                  "2884"
+                ]
+              }
+            ],
+            "Warnings": null
+          },
+          {
+            "Err": "",
+            "Query": "sum(avg_over_time(longhorn_instance_manager_memory_usage_bytes{namespace='longhorn-system'}[1166s])) by (node)",
+            "Samples": [
+              {
+                "metric": {
+                  "node": "hp-43-tink-system"
+                },
+                "value": [
+                  1798662610.63,
+                  "335028870.7368421"
+                ]
+              }
+            ],
+            "Warnings": null
+          }
+        ],
+        "CaseName": "longhorn monitoring",
+        "DateTimeStart": "2026-12-30T20:30:10.596850009Z",
+        "DateTimeEnd": "2026-12-30T20:30:10.636797003Z",
+        "Err": "",
+        "State": "PASS",
+        "Verbose": false
+      }
+    ],
+    "Verbose": false,
+    "Err": ""
+  }
+]
