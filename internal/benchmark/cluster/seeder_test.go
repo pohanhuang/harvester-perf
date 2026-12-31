@@ -133,7 +133,7 @@ func harvesterDeploy(ready bool) *appsv1.Deployment {
 
 func TestWait(t *testing.T) {
 	ctx := context.Background()
-	running := map[string]any{"status": "clusterRunning", "clusterAddress": "10.0.0.5", "token": "tok"}
+	running := map[string]any{"status": "clusterRunning", "clusterAddress": "192.0.2.5", "token": "tok"}
 
 	t.Run("installs then harvester rolls out", func(t *testing.T) {
 		dyn := newDyn(seederCluster("hvperf-1", "hp-43", map[string]any{"status": "tinkWorkflowCreated"}))
@@ -141,7 +141,7 @@ func TestWait(t *testing.T) {
 		s := testSeeder(dyn, log)
 		var kcCalls atomic.Int32
 		s.kubeconfig = func(_ context.Context, addr, token string) ([]byte, error) {
-			if addr != "10.0.0.5" || token != "tok" {
+			if addr != "192.0.2.5" || token != "tok" {
 				t.Errorf("kubeconfig(%s, %s)", addr, token)
 			}
 			if kcCalls.Add(1) == 1 {

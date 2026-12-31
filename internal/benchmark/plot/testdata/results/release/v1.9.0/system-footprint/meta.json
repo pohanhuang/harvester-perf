@@ -1,6 +1,5 @@
 {
   "harvesterVersion": "v1.9.0",
-  "imageURL": "http://h/iso",
   "hvperfCommit": "4a816a70bb83c12807f06ef8b25001db3e9fec94",
   "suite": "system-footprint",
   "cluster": "hvperf-1",

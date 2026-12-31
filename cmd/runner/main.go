@@ -10,26 +10,34 @@ import (
 	"context"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"os/signal"
 	"strings"
 	"syscall"
 
 	"github.com/harvester/hvperf/internal/benchmark/cluster"
+	"github.com/harvester/hvperf/internal/benchmark/redact"
 	"github.com/harvester/hvperf/internal/benchmark/runner"
 
 	"k8s.io/client-go/dynamic"
 	"k8s.io/client-go/tools/clientcmd"
 )
 
+// main writes every log line through redact.Writer: the CI log is public and
+// would otherwise show lab addresses (node, VIP, ISO server) from seeder,
+// client-go and hvperf.
 func main() {
-	if err := run(os.Args[1:]); err != nil {
-		_, _ = fmt.Fprintf(os.Stderr, "::error::runner: %v\n", err)
+	log := &redact.Writer{W: os.Stderr}
+	err := run(os.Args[1:], log)
+	_ = log.Close()
+	if err != nil {
+		_, _ = fmt.Fprintf(os.Stderr, "::error::runner: %s\n", redact.String(err.Error()))
 		os.Exit(1)
 	}
 }
 
-func run(args []string) error {
+func run(args []string, log io.Writer) error {
 	var (
 		o              runner.Options
 		s              cluster.Seeder
@@ -69,7 +77,7 @@ func run(args []string) error {
 			o.Only = append(o.Only, x)
 		}
 	}
-	o.Log = os.Stderr
+	o.Log = log
 	o.ImageURL = strings.TrimSuffix(o.ImageURL, "/") // seeder joins "<imageURL>/<version>/..."
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
@@ -83,7 +91,7 @@ func run(args []string) error {
 		if s.Dyn, err = dynamic.NewForConfig(rc); err != nil {
 			return err
 		}
-		s.Name, s.Version, s.ImageURL, s.Inventory, s.Log = o.Cluster, o.Version, o.ImageURL, o.Inventory, os.Stderr
+		s.Name, s.Version, s.ImageURL, s.Inventory, s.Log = o.Cluster, o.Version, o.ImageURL, o.Inventory, log
 		if deleteOnly {
 			if s.Name == "" {
 				return fmt.Errorf("--delete-only needs --cluster")

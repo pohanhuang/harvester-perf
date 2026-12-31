@@ -15,8 +15,8 @@ on:
         required: true
         type: string
       imageURL:
-        description: Base URL holding <version>/harvester-<version>-amd64.iso
-        default: http://10.115.1.6/iso
+        description: Base URL holding <version>/harvester-<version>-amd64.iso (empty = secret IMAGE_URL)
+        default: ""
         type: string
       # one checkbox per suite; a suite runs when it is checked AND in config.yaml
       run-node-capacity:
@@ -75,7 +75,8 @@ jobs:
       RUN_ID: ${{ github.run_id }}
       CLUSTER_NAME: hvperf-${{ github.run_id }}
       VERSION: ${{ inputs.version }}
-      IMAGE_URL: ${{ inputs.imageURL }}
+      # the lab ISO server stays out of the repo; GitHub masks the secret in the log
+      IMAGE_URL: ${{ inputs.imageURL || secrets.IMAGE_URL }}
       HVPERF_CONFIG: ${{ inputs.hvperfConfig }}
     steps:
       - name: Checkout
@@ -114,6 +115,7 @@ jobs:
           read -ra checked <<<"$CHECKED"
           only="$(IFS=,; echo "${checked[*]}")"
           [[ -n "$only" ]] || { echo "::error::no suite checked"; exit 1; }
+          [[ -n "$IMAGE_URL" ]] || { echo "::error::set secret IMAGE_URL or the imageURL input"; exit 1; }
           args=(--config "$CONFIG" --results results --hvperf dist/hvperf
             --kubeconfig "$RUNNER_TEMP/target.kubeconfig" --only "$only"
             --seeder-kubeconfig "$RUNNER_TEMP/seeder.kubeconfig" --seeder-namespace "$SEEDER_NAMESPACE"

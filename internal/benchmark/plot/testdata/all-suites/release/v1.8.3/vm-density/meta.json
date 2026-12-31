@@ -1,6 +1,5 @@
 {
   "harvesterVersion": "v1.8.3",
-  "imageURL": "http://10.115.1.6/iso",
   "hvperfCommit": "4a816a70bb83c12807f06ef8b25001db3e9fec94",
   "suite": "vm-density",
   "cluster": "hvperf-52818996955",

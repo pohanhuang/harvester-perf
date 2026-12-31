@@ -15,13 +15,13 @@ import (
 	"sort"
 	"time"
 
+	"github.com/harvester/hvperf/internal/benchmark/redact"
 	"github.com/harvester/hvperf/pkg/suites"
 )
 
 // Meta is meta.json.
 type Meta struct {
 	HarvesterVersion string    `json:"harvesterVersion"`
-	ImageURL         string    `json:"imageURL"`
 	HvperfCommit     string    `json:"hvperfCommit"`
 	Suite            string    `json:"suite"`
 	Cluster          string    `json:"cluster"`
@@ -48,7 +48,8 @@ func Dir(root, version, suite string) string {
 }
 
 // Write replaces the directory for m's version and suite. result.json is written
-// only when result is valid JSON.
+// only when result is valid JSON. Private addresses in both files become
+// redact.Mask: the results are published.
 func Write(root string, m Meta, result []byte) error {
 	d := Dir(root, m.HarvesterVersion, m.Suite)
 	if err := os.RemoveAll(d); err != nil {
@@ -58,7 +59,7 @@ func Write(root string, m Meta, result []byte) error {
 		return err
 	}
 	if json.Valid(result) {
-		if err := os.WriteFile(filepath.Join(d, "result.json"), result, 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(d, "result.json"), redact.Bytes(result), 0o644); err != nil {
 			return err
 		}
 	}
@@ -66,7 +67,7 @@ func Write(root string, m Meta, result []byte) error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(d, "meta.json"), append(b, '\n'), 0o644)
+	return os.WriteFile(filepath.Join(d, "meta.json"), append(redact.Bytes(b), '\n'), 0o644)
 }
 
 // LoadRuns reads every <root>/release/<version>/<suite>/ directory. A missing or

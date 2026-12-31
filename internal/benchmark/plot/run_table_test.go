@@ -78,3 +78,19 @@ func TestRenderFullNotes(t *testing.T) {
 		t.Errorf("note cell lacks the case label: %s", row)
 	}
 }
+
+// Pages never show a private address, also from results written before the
+// runner redacted them.
+func TestRenderRedacts(t *testing.T) {
+	r := results.Run{Version: "v1.7.3", Suite: "etcd-benchmark", Meta: results.Meta{Inventories: []string{"hp-43"}},
+		Result: []suites.SuiteResult{{Results: []*suites.CaseResult{{CaseName: "etcd monitoring", State: suites.CaseResultStateErrored,
+			Err: `retrying: Get "https://10.115.252.162:6443/api/v1/namespaces"`}}}}}
+	out := t.TempDir()
+	if err := Render(&config.Config{Suites: []string{"etcd-benchmark"}}, []results.Run{r}, out); err != nil {
+		t.Fatal(err)
+	}
+	text := read(t, filepath.Join(out, "etcd-benchmark", "index.html"))
+	if strings.Contains(text, "10.115.252.162") || !strings.Contains(text, "https://&lt;ip&gt;:6443") && !strings.Contains(text, "https://<ip>:6443") {
+		t.Errorf("address not redacted:\n%s", regexp.MustCompile(`.*6443.*`).FindString(text))
+	}
+}

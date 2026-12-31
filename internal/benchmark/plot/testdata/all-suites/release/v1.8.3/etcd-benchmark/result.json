@@ -192,10 +192,10 @@
                   "ID": 8689166561679076117,
                   "name": "hp-43-tink-system-8322ede0",
                   "peerURLs": [
-                    "https://10.115.252.163:2380"
+                    "https://192.0.2.163:2380"
                   ],
                   "clientURLs": [
-                    "https://10.115.252.163:2379"
+                    "https://192.0.2.163:2379"
                   ]
                 }
               ]
@@ -383,7 +383,7 @@
         "CaseName": "etcd monitoring (promql)",
         "DateTimeStart": "2026-12-30T20:46:50.360453138Z",
         "DateTimeEnd": "2026-12-30T20:46:50.360453292Z",
-        "Err": "failed to get prometheus targets... retrying: Get \"https://10.115.252.162:6443/api/v1/namespaces/cattle-monitoring-system/services/rancher-monitoring-prometheus:9090/proxy/api/v1/targets\": context deadline exceeded\ncontext deadline exceeded",
+        "Err": "failed to get prometheus targets... retrying: Get \"https://192.0.2.162:6443/api/v1/namespaces/cattle-monitoring-system/services/rancher-monitoring-prometheus:9090/proxy/api/v1/targets\": context deadline exceeded\ncontext deadline exceeded",
         "State": "SKIP",
         "Verbose": false
       }

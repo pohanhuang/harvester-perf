@@ -98,10 +98,16 @@ dispatched ref, so the plotter always reads the result types of the hvperf that 
 suite with the versions on the X axis, and one page per server (`servers:` in the config plus what
 node-capacity detected).
 
-`meta.json` records `harvesterVersion`, `imageURL`, `hvperfCommit`, `suite`, `cluster`,
+`meta.json` records `harvesterVersion`, `hvperfCommit`, `suite`, `cluster`,
 `inventories`, `nodeCount`, `runURL`, `startedAt`, `finishedAt` and `exitCode`. `exitCode` is
 hvperf's; it is 0 even when cases fail, so read `result.json` for the outcome. `result.json` is
 missing when hvperf printed no valid JSON.
+
+The results, pages and CI log are public, so lab addresses stay out of them
+(`internal/benchmark/redact`): private IPv4 addresses (10/8, 172.16/12, 192.168/16) become `<ip>`
+(a port stays: `https://<ip>:6443`) in `result.json`, `meta.json`, every rendered page, and every
+runner and hvperf log line. The ISO server comes from a secret, and a test fails on a private address
+in the benchmark sources, config, workflow or fixtures (fixtures use 192.0.2.0/24).
 
 Setup:
 
@@ -110,6 +116,8 @@ Setup:
   seeder, the ISO server and the installed cluster (VIP ports 9345 and 6443).
 - Secret `SEEDER_KUBECONFIG`: the seeder management kubeconfig as is
   (`gh secret set SEEDER_KUBECONFIG < <file>`); written to `$RUNNER_TEMP` with mode 0600 at run time.
+- Secret `IMAGE_URL`: the ISO base URL (`gh secret set IMAGE_URL -b 'http://<iso-server>/iso'`), used
+  when the `imageURL` input is empty.
 
 Limits: with one node, `network-benchmark` client and server share the node and etcd has a
 single member, so those numbers are not cross-node. Artifacts expire, and the pages of one run show

@@ -157,7 +157,7 @@ func Run(ctx context.Context, o Options) (err error) {
 			}
 		}
 		m := results.Meta{
-			HarvesterVersion: o.Version, ImageURL: o.ImageURL, HvperfCommit: o.HvperfCommit,
+			HarvesterVersion: o.Version, HvperfCommit: o.HvperfCommit,
 			Suite: s, Cluster: o.Cluster, Inventories: []string{o.Inventory}, NodeCount: o.NodeCount,
 			RunURL: o.RunURL, StartedAt: now(),
 		}

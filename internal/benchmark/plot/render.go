@@ -1,6 +1,7 @@
 package plot
 
 import (
+	"bytes"
 	_ "embed"
 	"fmt"
 	"html/template"
@@ -11,6 +12,7 @@ import (
 	"strings"
 
 	"github.com/harvester/hvperf/internal/benchmark/config"
+	"github.com/harvester/hvperf/internal/benchmark/redact"
 	"github.com/harvester/hvperf/internal/benchmark/results"
 )
 
@@ -107,15 +109,12 @@ func writePage(dir, tmpl string, data any) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
-	f, err := os.Create(filepath.Join(dir, "index.html"))
-	if err != nil {
+	var b bytes.Buffer
+	if err := page.ExecuteTemplate(&b, tmpl, data); err != nil {
 		return err
 	}
-	if err := page.ExecuteTemplate(f, tmpl, data); err != nil {
-		_ = f.Close()
-		return err
-	}
-	return f.Close()
+	// also covers results written before the runner redacted them
+	return os.WriteFile(filepath.Join(dir, "index.html"), redact.With(b.Bytes(), "&lt;ip&gt;"), 0o644)
 }
 
 func sortedVersions(byVersion map[string]results.Run) []string {

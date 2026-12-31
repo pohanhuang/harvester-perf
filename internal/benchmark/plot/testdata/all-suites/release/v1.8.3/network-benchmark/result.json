@@ -139,10 +139,10 @@
             "Stderr": ""
           },
           {
-            "Cmd": "netperf -s 2 -H 10.52.0.199 -l 10 -t TCP_STREAM -- -k THROUGHPUT,THROUGHPUT_UNITS,LOCAL_SEND_CALLS,REMOTE_RECV_CALLS,LOCAL_TRANSPORT_RETRANS -m 1024 -P 42424",
+            "Cmd": "netperf -s 2 -H 192.0.2.199 -l 10 -t TCP_STREAM -- -k THROUGHPUT,THROUGHPUT_UNITS,LOCAL_SEND_CALLS,REMOTE_RECV_CALLS,LOCAL_TRANSPORT_RETRANS -m 1024 -P 42424",
             "Err": "",
             "Node": "fixture-node",
-            "Stdout": "MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 42424 AF_INET to 10.52.0.199 () port 42424 AF_INET : demo\nTHROUGHPUT=690.07\nTHROUGHPUT_UNITS=10^6bits/s\nLOCAL_SEND_CALLS=842403\nREMOTE_RECV_CALLS=670686\nLOCAL_TRANSPORT_RETRANS=3\n",
+            "Stdout": "MIGRATED TCP STREAM TEST from 0.0.0.0 (0.0.0.0) port 42424 AF_INET to 192.0.2.199 () port 42424 AF_INET : demo\nTHROUGHPUT=690.07\nTHROUGHPUT_UNITS=10^6bits/s\nLOCAL_SEND_CALLS=842403\nREMOTE_RECV_CALLS=670686\nLOCAL_TRANSPORT_RETRANS=3\n",
             "Stderr": ""
           }
         ],
@@ -163,10 +163,10 @@
             "Stderr": ""
           },
           {
-            "Cmd": "netperf -s 2 -H 10.52.0.201 -l 10 -t TCP_CRR -- -k THROUGHPUT,THROUGHPUT_UNITS,MIN_LATENCY,MEAN_LATENCY,P50_LATENCY,P90_LATENCY,P99_LATENCY,MAX_LATENCY,STDDEV_LATENCY,LOCAL_TRANSPORT_RETRANS -r 1024,1024 -P 42424",
+            "Cmd": "netperf -s 2 -H 192.0.2.201 -l 10 -t TCP_CRR -- -k THROUGHPUT,THROUGHPUT_UNITS,MIN_LATENCY,MEAN_LATENCY,P50_LATENCY,P90_LATENCY,P99_LATENCY,MAX_LATENCY,STDDEV_LATENCY,LOCAL_TRANSPORT_RETRANS -r 1024,1024 -P 42424",
             "Err": "",
             "Node": "fixture-node",
-            "Stdout": "MIGRATED TCP Connect/Request/Response TEST from 0.0.0.0 (0.0.0.0) port 42424 AF_INET to 10.52.0.201 () port 42424 AF_INET : demo\nTHROUGHPUT=2816.05\nTHROUGHPUT_UNITS=Trans/s\nMIN_LATENCY=283\nMEAN_LATENCY=354.26\nP50_LATENCY=347\nP90_LATENCY=388\nP99_LATENCY=516\nMAX_LATENCY=980\nSTDDEV_LATENCY=43.91\nLOCAL_TRANSPORT_RETRANS=-1\n",
+            "Stdout": "MIGRATED TCP Connect/Request/Response TEST from 0.0.0.0 (0.0.0.0) port 42424 AF_INET to 192.0.2.201 () port 42424 AF_INET : demo\nTHROUGHPUT=2816.05\nTHROUGHPUT_UNITS=Trans/s\nMIN_LATENCY=283\nMEAN_LATENCY=354.26\nP50_LATENCY=347\nP90_LATENCY=388\nP99_LATENCY=516\nMAX_LATENCY=980\nSTDDEV_LATENCY=43.91\nLOCAL_TRANSPORT_RETRANS=-1\n",
             "Stderr": ""
           }
         ],
@@ -187,10 +187,10 @@
             "Stderr": ""
           },
           {
-            "Cmd": "netperf -s 2 -H 10.52.0.203 -l 10 -t TCP_RR -- -k THROUGHPUT,THROUGHPUT_UNITS,MIN_LATENCY,MEAN_LATENCY,P50_LATENCY,P90_LATENCY,P99_LATENCY,MAX_LATENCY,STDDEV_LATENCY,LOCAL_TRANSPORT_RETRANS -r 1024,1024 -P 42424",
+            "Cmd": "netperf -s 2 -H 192.0.2.203 -l 10 -t TCP_RR -- -k THROUGHPUT,THROUGHPUT_UNITS,MIN_LATENCY,MEAN_LATENCY,P50_LATENCY,P90_LATENCY,P99_LATENCY,MAX_LATENCY,STDDEV_LATENCY,LOCAL_TRANSPORT_RETRANS -r 1024,1024 -P 42424",
             "Err": "",
             "Node": "fixture-node",
-            "Stdout": "MIGRATED TCP REQUEST/RESPONSE TEST from 0.0.0.0 (0.0.0.0) port 42424 AF_INET to 10.52.0.203 () port 42424 AF_INET : demo : first burst 0\nTHROUGHPUT=15752.15\nTHROUGHPUT_UNITS=Trans/s\nMIN_LATENCY=47\nMEAN_LATENCY=62.84\nP50_LATENCY=59\nP90_LATENCY=74\nP99_LATENCY=107\nMAX_LATENCY=2536\nSTDDEV_LATENCY=17.69\nLOCAL_TRANSPORT_RETRANS=0\n",
+            "Stdout": "MIGRATED TCP REQUEST/RESPONSE TEST from 0.0.0.0 (0.0.0.0) port 42424 AF_INET to 192.0.2.203 () port 42424 AF_INET : demo : first burst 0\nTHROUGHPUT=15752.15\nTHROUGHPUT_UNITS=Trans/s\nMIN_LATENCY=47\nMEAN_LATENCY=62.84\nP50_LATENCY=59\nP90_LATENCY=74\nP99_LATENCY=107\nMAX_LATENCY=2536\nSTDDEV_LATENCY=17.69\nLOCAL_TRANSPORT_RETRANS=0\n",
             "Stderr": ""
           }
         ],
@@ -211,10 +211,10 @@
             "Stderr": ""
           },
           {
-            "Cmd": "netperf -s 2 -H 10.52.0.205 -l 10 -t UDP_STREAM -- -k THROUGHPUT,THROUGHPUT_UNITS,LOCAL_SEND_CALLS,REMOTE_RECV_CALLS,LOCAL_TRANSPORT_RETRANS -m 1024 -R 1 -P 42424",
+            "Cmd": "netperf -s 2 -H 192.0.2.205 -l 10 -t UDP_STREAM -- -k THROUGHPUT,THROUGHPUT_UNITS,LOCAL_SEND_CALLS,REMOTE_RECV_CALLS,LOCAL_TRANSPORT_RETRANS -m 1024 -R 1 -P 42424",
             "Err": "",
             "Node": "fixture-node",
-            "Stdout": "MIGRATED UDP STREAM TEST from 0.0.0.0 (0.0.0.0) port 42424 AF_INET to 10.52.0.205 () port 42424 AF_INET : demo\nTHROUGHPUT=549.62\nTHROUGHPUT_UNITS=10^6bits/s\nLOCAL_SEND_CALLS=670993\nREMOTE_RECV_CALLS=670936\nLOCAL_TRANSPORT_RETRANS=-1\n",
+            "Stdout": "MIGRATED UDP STREAM TEST from 0.0.0.0 (0.0.0.0) port 42424 AF_INET to 192.0.2.205 () port 42424 AF_INET : demo\nTHROUGHPUT=549.62\nTHROUGHPUT_UNITS=10^6bits/s\nLOCAL_SEND_CALLS=670993\nREMOTE_RECV_CALLS=670936\nLOCAL_TRANSPORT_RETRANS=-1\n",
             "Stderr": ""
           }
         ],
@@ -235,10 +235,10 @@
             "Stderr": ""
           },
           {
-            "Cmd": "netperf -s 2 -H 10.52.0.207 -l 10 -t UDP_RR -- -k THROUGHPUT,THROUGHPUT_UNITS,MIN_LATENCY,MEAN_LATENCY,P50_LATENCY,P90_LATENCY,P99_LATENCY,MAX_LATENCY,STDDEV_LATENCY,LOCAL_TRANSPORT_RETRANS -r 1024,1024 -P 42424",
+            "Cmd": "netperf -s 2 -H 192.0.2.207 -l 10 -t UDP_RR -- -k THROUGHPUT,THROUGHPUT_UNITS,MIN_LATENCY,MEAN_LATENCY,P50_LATENCY,P90_LATENCY,P99_LATENCY,MAX_LATENCY,STDDEV_LATENCY,LOCAL_TRANSPORT_RETRANS -r 1024,1024 -P 42424",
             "Err": "",
             "Node": "fixture-node",
-            "Stdout": "MIGRATED UDP REQUEST/RESPONSE TEST from 0.0.0.0 (0.0.0.0) port 42424 AF_INET to 10.52.0.207 () port 42424 AF_INET : demo : first burst 0\nTHROUGHPUT=18727.09\nTHROUGHPUT_UNITS=Trans/s\nMIN_LATENCY=34\nMEAN_LATENCY=52.74\nP50_LATENCY=50\nP90_LATENCY=70\nP99_LATENCY=88\nMAX_LATENCY=1893\nSTDDEV_LATENCY=15.37\nLOCAL_TRANSPORT_RETRANS=-1\n",
+            "Stdout": "MIGRATED UDP REQUEST/RESPONSE TEST from 0.0.0.0 (0.0.0.0) port 42424 AF_INET to 192.0.2.207 () port 42424 AF_INET : demo : first burst 0\nTHROUGHPUT=18727.09\nTHROUGHPUT_UNITS=Trans/s\nMIN_LATENCY=34\nMEAN_LATENCY=52.74\nP50_LATENCY=50\nP90_LATENCY=70\nP99_LATENCY=88\nMAX_LATENCY=1893\nSTDDEV_LATENCY=15.37\nLOCAL_TRANSPORT_RETRANS=-1\n",
             "Stderr": ""
           }
         ],
@@ -259,7 +259,7 @@
             "Stderr": ""
           },
           {
-            "Cmd": "iperf3 -4 -P 1 -c 10.52.0.209 -t 10 -l 1024 -p 22865 -J",
+            "Cmd": "iperf3 -4 -P 1 -c 192.0.2.209 -t 10 -l 1024 -p 22865 -J",
             "Err": "",
             "Node": "fixture-node",
             "Stdout": {
@@ -342,7 +342,7 @@
             "Stderr": ""
           },
           {
-            "Cmd": "iperf3 -4 -P 1 -c 10.52.0.211 -t 10 -l 1024 -p 22865 -J -u -b 0",
+            "Cmd": "iperf3 -4 -P 1 -c 192.0.2.211 -t 10 -l 1024 -p 22865 -J -u -b 0",
             "Err": "",
             "Node": "fixture-node",
             "Stdout": {
